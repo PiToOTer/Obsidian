@@ -25,6 +25,8 @@ A mod menu for **GTA VI story mode on PC**, running on [ViceHook](https://github
 
 ![Obsidian Launcher](images/launcher.png)
 
+![The launcher once the game has loaded ViceHook](images/launcher-ingame.png)
+
 1. Close the game and back up your saves.
 2. Download `Obsidian-Launcher.exe` from [Releases](https://github.com/PiToOTer/Obsidian/releases/latest) and open it.
 3. Check that it found your port, or click **Choose** and pick the program you start the game with.
