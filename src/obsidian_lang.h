@@ -554,6 +554,22 @@ inline const Row kRows[] = {
     {"Cycles", "Bicycles", "Велосипеды"},
     {"Sport", "Sports", "Спорт"},
     {"img/s", "fps", "кадр/с"},
+    {"Taille du compteur", "Speedometer size", "Размер спидометра"},
+    {"Opacite", "Opacity", "Непрозрачность"},
+    {"Profils", "Profiles", "Профили"},
+    {"Creer un profil", "Create a profile", "Создать профиль"},
+    {"Nom du profil", "Profile name", "Имя профиля"},
+    {"Nouveau nom", "New name", "Новое имя"},
+    {"Charger ce profil", "Load this profile", "Загрузить профиль"},
+    {"Enregistrer les options actuelles", "Save the current options", "Сохранить текущие настройки"},
+    {"Renommer", "Rename", "Переименовать"},
+    {"Supprimer ce profil", "Delete this profile", "Удалить профиль"},
+    {"Profil enregistre", "Profile saved", "Профиль сохранён"},
+    {"Profil charge", "Profile loaded", "Профиль загружен"},
+    {"Profil renomme", "Profile renamed", "Профиль переименован"},
+    {"Profil supprime", "Profile deleted", "Профиль удалён"},
+    {"Nom vide", "Empty name", "Пустое имя"},
+    {"Ce nom existe deja", "This name already exists", "Такое имя уже есть"},
 };
 
 inline int& current() { static int id = FR; return id; }

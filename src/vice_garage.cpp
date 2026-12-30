@@ -573,38 +573,95 @@ void saveCar() {
 }
 
 // ---- Compteur ----
+// L'image du fond est dans le mod ; elle est ecrite a cote de lui au premier lancement (et peut y etre remplacee).
+asm(".section .rdata,\"dr\"\n"
+    ".globl obsidian_meter_png\nobsidian_meter_png:\n.incbin \"Obsidian_compteur.png\"\n"
+    ".globl obsidian_meter_end\nobsidian_meter_end:\n.byte 0\n.text\n");
+extern "C" const unsigned char obsidian_meter_png[], obsidian_meter_end[];
+const float METER_X = 0.90f, METER_Y = 0.80f;
 bool meter = false;
+float meterX = METER_X, meterY = METER_Y, meterSize = 1.0f, meterAlpha = 0.9f;
+int meterTex = -1;
+void meterSettings(bool write) {
+    FILE* f = _wfopen((file() + L".compteur").c_str(), write ? L"w" : L"r");
+    if (!f) return;
+    int on = meter; float x, y, z, a;
+    if (write) fprintf(f, "%d %f %f %f %f", on, meterX, meterY, meterSize, meterAlpha);
+    else if (fscanf(f, "%d %f %f %f %f", &on, &x, &y, &z, &a) == 5 && x >= 0 && x <= 1 && y >= 0 && y <= 1 && z >= 0.4f && z <= 2.5f && a >= 0.2f && a <= 1) {
+        meter = on != 0; meterX = x; meterY = y; meterSize = z; meterAlpha = a;
+    }
+    fclose(f);
+}
+void meterNudge(float& v, float d, float lo, float hi) { v += d; v = v < lo ? lo : v > hi ? hi : v; meterSettings(true); }
+void loadMeter() {
+    wchar_t p[600]; GetModuleFileNameW(self, p, 600);
+    std::wstring png = p; png = png.substr(0, png.find_last_of(L"\\/") + 1) + L"Obsidian_compteur.png";
+    if (GetFileAttributesW(png.c_str()) == INVALID_FILE_ATTRIBUTES)
+        if (FILE* f = _wfopen(png.c_str(), L"wb")) { fwrite(obsidian_meter_png, 1, obsidian_meter_end - obsidian_meter_png, f); fclose(f); }
+    char u[1200] = "";
+    WideCharToMultiByte(CP_UTF8, 0, png.c_str(), -1, u, sizeof u, nullptr, nullptr);
+    meterTex = createTexture(u);
+}
+// Chiffres a 7 segments, en pixels de l'image (512 x 512), releves sur le chiffre des unites.
+struct Segment { int n; float xy[12]; };
+const Segment SEGMENTS[7] = {
+    {4, {296.3f, 205, 351.3f, 205, 339.3f, 218.8f, 306.8f, 218.8f}},                                          // haut
+    {5, {355.5f, 210, 351.3f, 251.3f, 348.3f, 254.3f, 338.8f, 245.5f, 341.5f, 220}},                          // haut droite
+    {6, {348.8f, 258.8f, 350.8f, 261.3f, 346.8f, 302.5f, 344.5f, 304.3f, 333.8f, 292.5f, 336.5f, 267.5f}},    // bas droite
+    {6, {297, 294.5f, 331.8f, 294.5f, 342, 305.8f, 339.5f, 308, 288, 308, 285.8f, 305.8f}},                   // bas
+    {5, {289.5f, 258.8f, 299, 267.5f, 295.8f, 292.5f, 284.5f, 304.3f, 282, 301.3f}},                          // bas gauche
+    {5, {293, 209.5f, 303.8f, 220, 301.3f, 245.5f, 290, 254.5f, 287.3f, 251.3f}},                             // haut gauche
+    {6, {304, 250, 335.8f, 250, 344.5f, 256.3f, 335.3f, 263, 300.3f, 263, 294.3f, 256.3f}},                   // milieu
+};
+const unsigned char DIGITS[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};
 void speedometer() {
     Vehicle v = current();
-    if (!meter || !v.valid()) return;
-    float kmh = ENTITY::GET_ENTITY_SPEED(v) * 3.6f;
+    const bool preview = opened && inside && side == 4;  // visible meme a pied pendant le reglage
+    if (!meter || (!v.valid() && !preview)) return;
+    const float kmh = v.valid() ? ENTITY::GET_ENTITY_SPEED(v) * 3.6f : 120.0f;
     float aspect = 16.0f / 9.0f;
     HWND w = GetForegroundWindow(); RECT rc;
     if (w && GetClientRect(w, &rc) && rc.bottom) aspect = (float)rc.right / rc.bottom;
-    const float R = 0.085f, CX = 0.91f, CY = 0.83f;  // en bas a droite, rayon en hauteur d'ecran
-    auto px = [&](float a, float r) { return CX + cosf(a) * r / aspect; };
-    auto py = [&](float a, float r) { return CY - sinf(a) * r; };
-    auto angle = [](float k) { return (225.0f - 270.0f * (k > 320 ? 320 : k) / 320) * 0.0174533f; };
-    float disc[96];
-    for (int i = 0; i < 48; ++i) { float a = i * 6.28318f / 48; disc[2 * i] = px(a, R); disc[2 * i + 1] = py(a, R); }
-    drawPoly(disc, 48, 0x0B0614B0);
-    for (int i = 0; i < 48; ++i) {
-        int j = (i + 1) % 48;
-        drawLine(disc[2 * i], disc[2 * i + 1], disc[2 * j], disc[2 * j + 1], 0.0035f, 0xE0102CFF);
+    const float unit = 0.26f * meterSize / 512;  // un pixel de l'image, en hauteur d'ecran
+    auto X = [&](float x) { return meterX + (x - 256) * unit / aspect; };
+    auto Y = [&](float y) { return meterY + (y - 257) * unit; };
+    auto tint = [](uint32_t rgb, float a) { return rgb << 8 | (uint32_t)(255 * a * meterAlpha + 0.5f); };
+    const uint32_t CYAN = 0x27F5F5, RED = 0xFF2B55;
+    if (meterTex >= 0) drawImage(meterTex, X(0), Y(0), 512 * unit / aspect, 512 * unit, meterAlpha);
+    // 50 traits, un tous les 6 km/h : ils s'allument avec la vitesse, le dernier en douceur.
+    for (int i = 0; i < 50; ++i) {
+        const float lit = kmh / 6 - i + (i == 0 ? 1 : 0);
+        if (lit <= 0) break;
+        const float k = lit > 1 ? 1 : lit, deg = 264.0f - 6 * i, a = deg * 0.0174533f;
+        const bool big = i % 5 == 4;
+        const float in = big ? 163.0f : 178.0f, out = 193.0f, wide = big ? 5.5f : 3.0f;
+        const uint32_t c = deg < 89 ? RED : CYAN;
+        auto line = [&](float grow, float alpha) {
+            drawLine(X(256 + cosf(a) * (in - grow)), Y(257 - sinf(a) * (in - grow)), X(256 + cosf(a) * (out + grow)), Y(257 - sinf(a) * (out + grow)), (wide + 2 * grow) * unit, tint(c, alpha * k));
+        };
+        line(4, 0.10f); line(2, 0.18f); line(0, 1.0f);  // halo puis trait
     }
-    for (int k = 0; k <= 320; k += 10) {
-        float a = angle((float)k); bool big = k % 40 == 0;
-        drawLine(px(a, R * 0.90f), py(a, R * 0.90f), px(a, R * (big ? 0.78f : 0.84f)), py(a, R * (big ? 0.78f : 0.84f)),
-                 big ? 0.0022f : 0.0012f, 0xE8E8F0FF);
-        if (big) { char t[8]; snprintf(t, sizeof t, "%d", k); drawText(t, px(a, R * 0.62f), py(a, R * 0.62f) - 0.007f, 0.013f, 0xFF3048FF, 1); }
+    int n = (int)(kmh + 0.5f); if (n < 0) n = 0; if (n > 999) n = 999;
+    const int count = n > 99 ? 3 : n > 9 ? 2 : 1;
+    const float pitch = 77.75f;
+    for (int d = 0; d < count; ++d, n /= 10) {  // des unites vers les centaines, le nombre reste centre
+        const float shift = -pitch * d - pitch * (3 - count) / 2;
+        for (int g = 0; g < 7; ++g) {
+            if (!(DIGITS[n % 10] >> g & 1)) continue;
+            const Segment& seg = SEGMENTS[g];
+            float mx = 0, my = 0;
+            for (int i = 0; i < seg.n; ++i) { mx += seg.xy[2 * i] / seg.n; my += seg.xy[2 * i + 1] / seg.n; }
+            auto poly = [&](float grow, float alpha) {
+                float xy[12];
+                for (int i = 0; i < seg.n; ++i) {
+                    const float dx = seg.xy[2 * i] - mx, dy = seg.xy[2 * i + 1] - my;
+                    xy[2 * i] = X(mx + dx + (dx > 0 ? grow : -grow) + shift); xy[2 * i + 1] = Y(my + dy + (dy > 0 ? grow : -grow));
+                }
+                drawPoly(xy, seg.n, tint(CYAN, alpha));
+            };
+            poly(5, 0.08f); poly(2.5f, 0.14f); poly(0, 1.0f);
+        }
     }
-    float a = angle(kmh);
-    drawLine(px(a, -R * 0.12f), py(a, -R * 0.12f), px(a, R * 0.80f), py(a, R * 0.80f), 0.0032f, 0xFFFFFFFF);
-    float hub[32];
-    for (int i = 0; i < 16; ++i) { float b = i * 6.28318f / 16; hub[2 * i] = px(b, R * 0.09f); hub[2 * i + 1] = py(b, R * 0.09f); }
-    drawPoly(hub, 16, 0xE0102CFF);
-    char t[16]; snprintf(t, sizeof t, "%d km/h", (int)(kmh + 0.5f));
-    drawText(t, CX, CY + R * 0.50f, 0.018f, 0xFFFFFFFF, 1);
 }
 
 // Nom de l'equipement, jamais un numero brut
@@ -629,6 +686,107 @@ void nudge(float& v, float d, float lo, float hi) { v += d; v = v < lo ? lo : v 
 // ---- Langue ----
 std::wstring langFile() { return file() + L".langue"; }
 void setLang(int id) { if (!lang::set(id, langFile())) say("Ecriture impossible"); }
+
+// ---- Profils ---- un profil garde toutes les options du mod, le compteur et la position du menu.
+struct Profile { std::string name; std::map<std::string, int> values; };
+std::vector<Profile> profiles;
+int profile = 0; std::string activeProfile;
+std::vector<Option> options() {
+    std::vector<Option> o;
+    // Les pages du menu inscrivent elles-memes leurs options.
+    const int keep = page; std::vector<Row> none; collect = &o;
+    const int pages[][2] = {{15, 0}, {30, 1}, {30, 2}, {30, 3}, {30, 4}, {30, 5}, {30, 12}, {31, 1}, {31, 3}, {31, 4}, {31, 5}, {31, 6}, {32, 1}, {32, 2}, {32, 5}};
+    for (auto& p : pages) { page = p[1]; worldRows(p[0], none); }
+    collect = nullptr; page = keep;
+    auto flag = [&](const char* key, bool* v) { o.push_back({key, [v] { return (int)*v; }, [v](int x) { *v = x != 0; }}); };
+    auto value = [&](const char* key, int* v, int lo, int hi) { o.push_back({key, [v] { return *v; }, [=](int x) { if (x >= lo && x <= hi) *v = x; }}); };
+    auto real = [&](const char* key, float* v, float lo, float hi) { o.push_back({key, [v] { return (int)lroundf(*v * 1000); }, [=](int x) { const float f = x / 1000.0f; if (f >= lo && f <= hi) *v = f; }}); };
+    flag("Balles explosives", &fxBoom); flag("Balles incendiaires", &fxFire); flag("Canon a voitures", &fxCars); flag("Tuer en un tir", &fxOne);
+    flag("Munitions infinies", &fxAmmo); flag("Explosion geante", &fxNuke); flag("Viseur laser", &fxLaser); flag("Lance-billets", &fxMoney);
+    flag("Frappe aerienne", &fxStrike); flag("Tir explosif disperse", &fxSpread); flag("Pistolet a gravite", &fxGrab);
+    o.push_back({"Portal gun", [] { return (int)fxPortal; }, [](int x) { if ((x != 0) != fxPortal) setPortal(x != 0); }});
+    value("Type d'explosion", &boomType, 0, 39); value("Canon", &carKind, 0, 8); value("Vitesse du canon", &carSpeed, 20, 200);
+    value("Pistolet special", &gunMode, 0, 12); value("Mod d'arme", &fxMod, 0, MODCOUNT); value("Arme des gardes", &guardGun, 0, 1); value("Si on m'attaque", &wPunish, 0, 4);
+    o.push_back({"Gravite", [] { return wGravity; }, [](int x) { if (x < 0 || x > 3 || x == wGravity) return; wGravity = x; MISC::SET_GRAVITY_LEVEL(x); }});
+    // Heure et meteo : seulement si le joueur les a imposees (-1 : laisser celles du jeu).
+    o.push_back({"Heure", [] { return wFreezeClock ? wHour : -1; }, [](int x) { if (x < 0 || x > 23) return; wHour = x; CLOCK::SET_CLOCK_TIME(x, 0, 0, FALSE); }});
+    o.push_back({"Meteo", [] { return wWeatherSet ? wWeather : -1; }, [](int x) {
+        if (x >= (int)(sizeof kWeatherTypes / sizeof *kWeatherTypes)) return;
+        if (x < 0) { if (wWeatherSet) { wWeatherSet = false; MISC::CLEAR_WEATHER_TYPE_PERSIST(); } return; }
+        wWeather = x; wWeatherSet = true; MISC::SET_WEATHER_TYPE(joaat32(kWeatherTypes[x].name), TRUE, TRUE, TRUE, 0.0f, TRUE, FALSE); }});
+    // Police en dernier : "never wanted" et le niveau de recherche s'excluent.
+    o.push_back({"Never wanted", [] { return (int)neverWanted; }, [](int x) { if (x || neverWanted) setNeverWanted(x != 0); }});
+    o.push_back({"Niveau de recherche", [] { return pLockWanted && !neverWanted ? pWanted : 0; }, [](int x) { if (x < 0 || x > 5 || x == pWanted) return; pWanted = x; if (x) setWanted(x); }});
+    flag("Compteur", &meter); real("Compteur x", &meterX, 0, 1); real("Compteur y", &meterY, 0, 1);
+    real("Compteur taille", &meterSize, 0.5f, 2); real("Compteur opacite", &meterAlpha, 0.3f, 1);
+    real("Menu x", &ux, 0, 0.74f); real("Menu y", &uy, 0.01f, 0.45f); real("Menu taille", &scale, 0.5f, 1);
+    return o;
+}
+void profilesFile(bool write) {
+    FILE* f = _wfopen((file() + L".profils").c_str(), write ? L"w" : L"r");
+    if (!f) { if (write) say("Ecriture impossible"); return; }
+    if (write) {
+        for (const Profile& p : profiles) {
+            fprintf(f, "[%s]\n", p.name.c_str());
+            for (const auto& v : p.values) fprintf(f, "%s=%d\n", v.first.c_str(), v.second);
+        }
+    } else {
+        char line[256];
+        while (fgets(line, sizeof line, f)) {
+            std::string s = line; while (!s.empty() && (s.back() == '\n' || s.back() == '\r')) s.pop_back();
+            const size_t eq = s.rfind('=');
+            if (s.size() > 2 && s[0] == '[' && s.back() == ']') profiles.push_back({s.substr(1, s.size() - 2), {}});
+            else if (eq != std::string::npos && !profiles.empty()) profiles.back().values[s.substr(0, eq)] = atoi(s.c_str() + eq + 1);
+        }
+    }
+    fclose(f);
+}
+void profileSave(int i) {
+    profiles[i].values.clear();
+    for (const Option& o : options()) profiles[i].values[o.key] = o.get();
+    activeProfile = profiles[i].name; profilesFile(true);
+    say("Profil enregistre : " + profiles[i].name);
+}
+void profileLoad(int i) {
+    const Profile p = profiles[i];
+    for (const Option& o : options()) { auto v = p.values.find(o.key); if (v != p.values.end()) o.set(v->second); }
+    settings(true); meterSettings(true);
+    activeProfile = p.name; say("Profil charge : " + p.name);
+}
+// Nom tape au clavier : 24 lettres au plus, sans espaces autour. Vide si le nom est refuse.
+std::string profileName(std::string t, int self) {
+    t = t.substr(0, 24);
+    const size_t a = t.find_first_not_of(' '), b = t.find_last_not_of(' ');
+    t = a == std::string::npos ? "" : t.substr(a, b - a + 1);
+    if (t.empty()) { say("Nom vide"); return t; }
+    for (int i = 0; i < (int)profiles.size(); ++i) if (i != self && profiles[i].name == t) { say("Ce nom existe deja"); return ""; }
+    return t;
+}
+void profileRows(std::vector<Row>& r) {
+    auto act = [&](const std::string& label, std::function<void()> f) { r.push_back({label, f, nullptr, "", nullptr}); };
+    if (page == 0) {
+        act("Creer un profil", [] { ask("Nom du profil", [](std::string t) {
+            t = profileName(t, -1); if (t.empty()) return;
+            profiles.push_back({t, {}}); profileSave((int)profiles.size() - 1); }); });
+        for (int i = 0; i < (int)profiles.size(); ++i)
+            act(profiles[i].name + (profiles[i].name == activeProfile ? " : ACTIF" : "") + "  >", [i] { profile = i; page = 1; sel = 0; });
+        return;
+    }
+    if (profile >= (int)profiles.size()) { page = 0; sel = 0; return profileRows(r); }
+    act("Charger ce profil", [] { profileLoad(profile); });
+    act("Enregistrer les options actuelles", [] { profileSave(profile); });
+    act("Renommer : " + profiles[profile].name, [] {
+        const int i = profile;
+        ask("Nouveau nom", [i](std::string t) {
+            t = profileName(t, i); if (t.empty() || i >= (int)profiles.size()) return;
+            if (activeProfile == profiles[i].name) activeProfile = t;
+            profiles[i].name = t; profilesFile(true); say("Profil renomme : " + t); });
+        typed = profiles[i].name; });
+    act("Supprimer ce profil", [] { const int i = profile; ask("Tapez OUI", [i](std::string t) {
+        if ((t != "OUI" && t != "YES") || i >= (int)profiles.size()) return;
+        if (activeProfile == profiles[i].name) activeProfile.clear();
+        profiles.erase(profiles.begin() + i); profilesFile(true); page = 0; sel = 0; say("Profil supprime"); }); });
+}
 
 // ---- Ancien nom ---- le mod s'appelait ViceGarage.asi : on recopie ses fichiers la premiere fois, sans toucher aux originaux.
 void importOldFiles() {
@@ -782,13 +940,21 @@ std::vector<Row> rows() {
                          "p" + e.key, [id] { tryParts(withSlot(slotBefore, curSlot, id)); }});
         }
     }
-    if (side == 4) act(std::string("Compteur de vitesse : ") + (meter ? "ACTIVE" : "desactive"), [] { meter = !meter; });
+    if (side == 4) {
+        act(std::string("Compteur de vitesse : ") + (meter ? "ACTIVE" : "desactive"), [] { meter = !meter; meterSettings(true); });
+        r.push_back({"Gauche / droite : < >", nullptr, [](int d) { meterNudge(meterX, 0.01f * d, 0.04f, 0.96f); }, "", nullptr});
+        r.push_back({"Haut / bas : < >", nullptr, [](int d) { meterNudge(meterY, 0.01f * d, 0.06f, 0.94f); }, "", nullptr});
+        r.push_back({"Taille du compteur : " + std::to_string((int)(meterSize * 100 + 0.5f)) + " %", nullptr, [](int d) { meterNudge(meterSize, 0.05f * d, 0.5f, 2.0f); }, "", nullptr});
+        r.push_back({"Opacite : " + std::to_string((int)(meterAlpha * 100 + 0.5f)) + " %", nullptr, [](int d) { meterNudge(meterAlpha, 0.05f * d, 0.3f, 1.0f); }, "", nullptr});
+        act("Position d'origine", [] { meterX = METER_X; meterY = METER_Y; meterSize = 1.0f; meterAlpha = 0.9f; meterSettings(true); });
+    }
     if (side == 5) {
         r.push_back({"Gauche / droite : < >", nullptr, [](int d) { nudge(ux, 0.02f * d, 0, 0.74f); }, "", nullptr});
         r.push_back({"Haut / bas : < >", nullptr, [](int d) { nudge(uy, 0.02f * d, 0.01f, 0.45f); }, "", nullptr});
         r.push_back({"Taille du menu : " + std::to_string((int)(scale * 100 + 0.5f)) + " %", nullptr, [](int d) { nudge(scale, 0.05f * d, 0.5f, 1.0f); }, "", nullptr});
         act("Position d'origine", [] { ux = 0.02f; uy = 0.05f; scale = 0.70f; settings(true); });
     }
+    if (side == 50) profileRows(r);
     if (side == 40)
         for (int i = 0; i < lang::COUNT; ++i)
             act(std::string(lang::kNames[i]) + (lang::current() == i ? " : ACTIF" : ""), [i] { setLang(i); });
@@ -842,7 +1008,7 @@ DWORD WINAPI hookThread(void*) {
     return 0;
 }
 
-const int SIDES[] = {-1, 10, 30, 31, 32, 4, 5, 40};
+const int SIDES[] = {-1, 10, 30, 31, 32, 4, 5, 50, 40};
 const int TABS = sizeof SIDES / sizeof *SIDES;
 void frame() {
     for (;;) {
@@ -918,7 +1084,7 @@ void frame() {
     drawRect(X, Y, W, H, DARK);
     if (banner >= 0) drawImage(banner, X + (W - IW) / 2, Y, IW, H, 1.0f);  // image entiere ; le nom est dessus
     else drawText("OBSIDIAN", X + W / 2, Y + H / 2 - 0.017f * scale, 0.032f * scale, WHITE, 1);
-    const char* tabs[] = {"Vehicule", "Arme", "Joueur", "Monde", "Jeu", "Compteur", "Position HUD", "Langue"};
+    const char* tabs[] = {"Vehicule", "Arme", "Joueur", "Monde", "Jeu", "Compteur", "Position HUD", "Profils", "Langue"};
     for (int i = 0; i < TABS; ++i) {
         bool on = tab == i;
         drawRect(X, TOP + ROW * i, SIDE, ROW - 0.001f, on ? (inside ? 0x6E0A1AFF : RED) : DARK);
@@ -960,7 +1126,7 @@ void loadBanner() {
         portalTex = createTexture(u);
     }
 }
-void script() { importOldFiles(); lang::load(langFile()); load(); loadDead(); settings(false); loadBanner(); positions(false); for (;;) { frame(); scriptWait(0); } }
+void script() { importOldFiles(); lang::load(langFile()); load(); loadDead(); settings(false); meterSettings(false); profilesFile(false); loadBanner(); loadMeter(); positions(false); for (;;) { frame(); scriptWait(0); } }
 }  // namespace
 
 BOOL WINAPI DllMain(HINSTANCE module, DWORD reason, LPVOID) {

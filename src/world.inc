@@ -11,7 +11,7 @@ int pWanted = 0, pJumpPower = 16, pSprintSpeed = 14, pFlySpeed = 15, pMaxHealth 
 Vector3 deathPos; bool hasDeath = false, wasDead = false;
 bool aNoRecoil = false, aBottomless = false, aRapid = false, aMagic = false, aTrigger = false, aMelee = false;
 ULONGLONG lastRapid = 0, lastTrigger = 0, lastMelee = 0;
-bool wFreezeClock = false, wNoTraffic = false, wNoPeds = false, wNoTrains = false, wStorm = false, wFarLights = false,
+bool wWeatherSet = false, wFreezeClock = false, wNoTraffic = false, wNoPeds = false, wNoTrains = false, wStorm = false, wFarLights = false,
      wRealTime = false, wEsp = false, wLines = false, wDistance = false, wAutoTp = false;
 int wHour = 12, wWeather = 0, wRain = 0, wGravity = 0, wClockSpeed = 0, wWater = 0, wWaves = -1, wRange = 80, wPunish = 0;
 ULONGLONG lastStorm = 0, lastClock = 0;
@@ -251,15 +251,23 @@ void waves(int v) { MISC::WATER_OVERRIDE_SET_STRENGTH(v < 0 ? -1.0f : v / 10.0f)
 void distantLights(bool off) { GRAPHICS::_DISABLE_FAR_ARTIFICIAL_LIGHTS(off ? TRUE : FALSE); }
 
 // ---- Fabrique de lignes ----
+// Une option enregistrable dans un profil. Quand "collect" est branche, flip et number y inscrivent les leurs :
+// toute nouvelle option faite avec eux entre donc toute seule dans les profils.
+struct Option { std::string key; std::function<int()> get; std::function<void(int)> set; };
+std::vector<Option>* collect = nullptr;
 struct Menu {
     std::vector<Row>& r;
     void act(const std::string& label, std::function<void()> f) { r.push_back({label, f, nullptr, "", nullptr}); }
     void sub(const std::string& label, int p, std::function<void()> before = nullptr) {
         act(label + "  >", [p, before] { if (before) before(); go(p); }); }
     void flip(const std::string& label, bool* v, std::function<void(bool)> after = nullptr) {
+        if (collect) collect->push_back({label, [v] { return (int)*v; }, [v, after](int x) {
+            const bool on = x != 0, changed = on != *v; *v = on; if (after && (changed || on)) after(on); }});
         act(label + (*v ? " : OUI" : " : non"), [v, after] { *v = !*v; if (after) after(*v); }); }
     void choose(const std::string& label, std::function<void(int)> f) { r.push_back({label, nullptr, f, "", nullptr}); }
     void number(const std::string& label, int* v, int step, int lo, int hi, const char* unit = "", std::function<void()> after = nullptr) {
+        if (collect) collect->push_back({label, [v] { return *v; }, [=](int x) {
+            x = x < lo ? lo : x > hi ? hi : x; if (x == *v) return; *v = x; if (after) after(); }});
         choose(label + " : < " + std::to_string(*v) + unit + " >", [=](int d) {
             *v += d * step; *v = *v < lo ? lo : *v > hi ? hi : *v; if (after) after(); }); }
 };
@@ -368,8 +376,8 @@ void worldMenu(Menu m) {
         m.number("Horloge acceleree", &wClockSpeed, 1, 0, 60, " min/s");
         int n = (int)(sizeof kWeatherTypes / sizeof *kWeatherTypes);
         m.choose(std::string("Meteo : < ") + kWeatherTypes[wWeather % n].name + " >", [n](int d) {
-            wWeather = (wWeather + d + n) % n; MISC::SET_WEATHER_TYPE(joaat32(kWeatherTypes[wWeather].name), TRUE, TRUE, TRUE, 0.0f, TRUE, FALSE); });
-        m.act("Meteo d'origine", [] { MISC::CLEAR_WEATHER_TYPE_PERSIST(); MISC::SET_RAIN(-1.0f); wRain = 0; say("Meteo du jeu"); });
+            wWeather = (wWeather + d + n) % n; wWeatherSet = true; MISC::SET_WEATHER_TYPE(joaat32(kWeatherTypes[wWeather].name), TRUE, TRUE, TRUE, 0.0f, TRUE, FALSE); });
+        m.act("Meteo d'origine", [] { wWeatherSet = false; MISC::CLEAR_WEATHER_TYPE_PERSIST(); MISC::SET_RAIN(-1.0f); wRain = 0; say("Meteo du jeu"); });
         m.number("Pluie", &wRain, 1, 0, 4, " / 4", [] { MISC::SET_RAIN(wRain * 0.25f); });
         m.act("Un eclair", [] { MISC::FORCE_LIGHTNING_FLASH(); });
         m.flip("Eclairs en continu", &wStorm);
