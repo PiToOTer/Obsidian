@@ -1,0 +1,24 @@
+# Compiled files (published in Releases, not in the repository)
+*.asi
+*.dll
+*.exe
+*.o
+*.obj
+*.pdb
+*.zip
+build/
+
+# Personal files written by the mod
+*.asi.*
+*.log
+
+# Game files: never commit these
+*.rpf
+*.xvd
+*.xvc
+*.ytd
+*.yft
+*.ydr
+*.ydd
+*.awc
+*.a
