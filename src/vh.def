@@ -43,3 +43,5 @@ moneyAdd
 worldGetNear
 spawnPed
 cameraViewModeSet
+    scriptRegisterAdditionalThread
+    getImageInfo

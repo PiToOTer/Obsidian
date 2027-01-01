@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Weapon pictures now come from the game itself and show at once
+- The car cannon no longer stutters: cars are prepared ahead of time
+
 ## 1.1.0
 
 - New Obsidian Launcher: installs ViceHook and Obsidian, then starts the game

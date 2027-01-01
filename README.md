@@ -6,7 +6,12 @@ A mod menu for **GTA VI story mode on PC**, running on [ViceHook](https://github
 
 **Story mode only.** Obsidian is not made for online play. Requests for online features will be declined.
 
-> **Obsidian 1.1.0** adds a launcher, a new speedometer and profiles. See the [changelog](CHANGELOG.md). More versions are on the way. If you find a bug or have an idea, open an [issue](https://github.com/PiToOTer/Obsidian/issues).
+> [!IMPORTANT]
+> **Download Obsidian only from [this GitHub page](https://github.com/PiToOTer/Obsidian/releases).** Some sites have republished the mod and credit me. The GitHub link is the only one I can guarantee is safe: I am not responsible for files downloaded anywhere else.
+>
+> **Télécharge Obsidian uniquement depuis [cette page GitHub](https://github.com/PiToOTer/Obsidian/releases).** Des sites ont republié le mod en me créditant. Seul le lien GitHub est garanti sûr : je ne suis pas responsable des fichiers téléchargés ailleurs.
+
+> **Obsidian 1.1.1** shows the weapon pictures at once and makes the car cannon smooth. See the [changelog](CHANGELOG.md). More versions are on the way. If you find a bug or have an idea, open an [issue](https://github.com/PiToOTer/Obsidian/issues).
 
 ![The Obsidian menu in game](images/screenshot-1.png)
 
@@ -54,7 +59,7 @@ This list comes from what ViceHook supports. Obsidian itself has not been tested
 ## Install by hand
 
 1. Install [ViceHook](https://github.com/0x000NULL/vicehook/releases/latest) and close the game.
-2. Download `Obsidian-1.1.0.zip` from [Releases](https://github.com/PiToOTer/Obsidian/releases/latest).
+2. Download `Obsidian-1.1.1.zip` from [Releases](https://github.com/PiToOTer/Obsidian/releases/latest).
 3. Copy its contents into the folder that contains `ViceHook.dll`.
 4. Start story mode and press **F3**. Move with the arrow keys or the numpad, confirm with Enter, go back with Backspace.
 
@@ -76,7 +81,7 @@ Open an [issue](https://github.com/PiToOTer/Obsidian/issues) with your ViceHook 
 
 ## Credits
 
-- [ViceHook](https://github.com/0x000NULL/vicehook) by Ethan Aldrich (0x000NULL), MIT licence: the files in `src/sdk`, `hash64.h`, `landmarks.h` and the `*list.h` files come from its SDK. See [LICENSE-ViceHook.txt](LICENSE-ViceHook.txt).
+- [ViceHook](https://github.com/0x000NULL/vicehook) by Ethan Aldrich (0x000NULL), MIT licence: the files in `src/sdk`, `hash64.h`, `landmarks.h`, `nativepictures.h` and the `*list.h` files come from its SDK and example menu. See [LICENSE-ViceHook.txt](LICENSE-ViceHook.txt).
 - `src/sdk/inc/natives.h` is adapted by ViceHook from the GTA VI NativeDB, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Details in [ViceHook's NOTICE](https://github.com/0x000NULL/vicehook/blob/main/NOTICE.md).
 
 Unofficial fan project. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.

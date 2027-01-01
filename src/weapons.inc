@@ -8,6 +8,8 @@ int gunMode = 0, boomType = 2, carKind = 0, carSpeed = 70; bool fxNuke = false, 
 bool fxStrike = false, fxSpread = false, fxGrab = false, holding = false;
 Entity grabbed; struct Bomb { Vector3 pos; ULONGLONG at; }; std::deque<Bomb> bombs;
 std::deque<Entity> shot;
+std::deque<Entity> spare;  // voitures preparees d'avance pour le canon, invisibles
+int spareKind = -1; std::vector<uint64_t> spareModels;
 // Lance-billets : chaque tir lance un sac ; marcher dessus verse 5000 $ en liquide.
 bool fxMoney = false; struct Bag { Entity obj; ULONGLONG born; }; std::deque<Bag> bags; ULONGLONG lastBag = 0;
 void dropBag(Entity e) {
@@ -65,13 +67,29 @@ void nextArmed(int d) {
     int i = 0; for (size_t k = 0; k < h.size(); ++k) if (h[k].weapon == armed) i = (int)k + d;
     armed = h[(i + (int)h.size()) % h.size()].weapon;
 }
-// Les images sont fabriquees en arriere-plan des le demarrage : ensuite elles s'affichent tout de suite.
+// Images des armes : celles du jeu lui-meme (table du menu d'exemple ViceHook, nativepictures.h, licence MIT),
+// affichees tout de suite. Les rares armes absentes de la table sont fabriquees par ViceHook comme avant.
 std::vector<uint32_t> allKeys() {
     std::vector<uint32_t> k;
     for (const WeaponGroup& g : kWeapons) for (int i = 0; i < g.count; ++i) k.push_back(g.weapons[i].key);
     return k;
 }
-int thumbOf(uint32_t key) { char id[12]; snprintf(id, sizeof id, "%08x", key); return thumbGet("weapon", id, 256); }
+int thumbOf(uint32_t key) {
+    static std::map<uint32_t, int> done;
+    auto it = done.find(key);
+    if (it != done.end()) return it->second;
+    for (const vm::native::Binding& b : vm::native::inventory) if (b.row == key) {
+        char path[48]; snprintf(path, sizeof path, "game-preview:i/%016llx", (unsigned long long)b.texture);
+        int t = createTexture(path);
+        if (t == -2) return -2;  // le jeu ouvre ses images : reessayer a l'image suivante
+        if (t >= 0) return done[key] = t;
+        break;  // refusee : on passe a l'image fabriquee
+    }
+    char id[12]; snprintf(id, sizeof id, "%08x", key);
+    int t = thumbGet("weapon", id, 256);
+    if (t != -2) done[key] = t;
+    return t;
+}
 void prewarm() {
     static std::vector<uint32_t> todo = allKeys();
     static size_t at = 0; static int tick = 0;
@@ -289,6 +307,49 @@ void applyMod(const VhRayHit& hit, Vector3 from, float dx, float dy, float dz) {
              else if (target) { ENTITY::SET_ENTITY_COORDS_NO_OFFSET(t, mark, FALSE, FALSE, FALSE, 0); marked = false; say("Envoye !"); } break;
     }
 }
+// Creer une voiture prend plusieurs images : un script a part en prepare trois d'avance, le tir n'a plus
+// qu'a en deplacer une, comme pour les sacs.
+void feedCars() {
+    for (;;) {
+        bool wanted = fxCars || gunMode == 12;
+        if (!spare.empty() && (!wanted || spareKind != carKind)) { while (!spare.empty()) { dropBag(spare.front()); spare.pop_front(); } }
+        if (wanted && spareKind != carKind) {
+            spareModels.clear(); spareKind = carKind;
+            std::vector<uint64_t> all; for (const Model& m : MODELS) if (m.cat == carKind) all.push_back(m.key);
+            for (int i = 0; i < 4 && !all.empty(); ++i) {  // 4 modeles seulement : moins de chargements
+                size_t k = rand() % all.size(); spareModels.push_back(all[k]); all.erase(all.begin() + k);
+            }
+        }
+        if (!wanted) spareKind = -1;
+        while (!spare.empty() && !ENTITY::DOES_ENTITY_EXIST(spare.front())) spare.pop_front();
+        if (wanted && spare.size() < 3 && !spareModels.empty()) {
+            Vector3 p = ENTITY::GET_ENTITY_COORDS(PLAYER::PLAYER_PED_ID(), TRUE); p.z += 60.0f + 6.0f * spare.size();
+            Entity car;
+            if (spawnVehicle(spareModels[rand() % spareModels.size()], p, 0.0f, &car)) {
+                ENTITY::SET_ENTITY_AS_MISSION_ENTITY(car, TRUE, TRUE);
+                ENTITY::SET_ENTITY_VISIBLE(car, FALSE);
+                ENTITY::SET_ENTITY_COLLISION(car, FALSE, FALSE, TRUE);
+                ENTITY::FREEZE_ENTITY_POSITION(car, TRUE);
+                spare.push_back(car);
+            } else scriptWait(1000);
+        }
+        scriptWait(0);
+    }
+}
+bool launchCar(const Vector3& at, float heading, const Vector3& speed) {
+    while (!spare.empty() && !ENTITY::DOES_ENTITY_EXIST(spare.front())) spare.pop_front();
+    if (spare.empty()) return false;  // pas encore prete : ce tir est saute, rien ne se fige
+    Entity car = spare.front(); spare.pop_front();
+    ENTITY::SET_ENTITY_COORDS_NO_OFFSET(car, at, FALSE, FALSE, FALSE, 0);
+    ENTITY::SET_ENTITY_HEADING(car, heading);
+    ENTITY::SET_ENTITY_VISIBLE(car, TRUE);
+    ENTITY::SET_ENTITY_COLLISION(car, TRUE, TRUE, TRUE);
+    ENTITY::FREEZE_ENTITY_POSITION(car, FALSE);
+    ENTITY::SET_ENTITY_VELOCITY(car, speed);
+    shot.push_back(car);
+    while (shot.size() > 8) { dropBag(shot.front()); shot.pop_front(); }  // pas plus de 8 voitures tirees
+    return true;
+}
 // Ce que fait chaque tir, menu ouvert ou non.
 void weaponTick() {
     Ped me = PLAYER::PLAYER_PED_ID();
@@ -327,21 +388,10 @@ void weaponTick() {
     if (!shooting) return;
     if (fxMoney && now - lastBag > 500) { lastBag = now; throwBag(from, dx, dy, dz); }
     if (fxCars && now - lastCar > 400) {
-        lastCar = now;
-        std::vector<uint64_t> cars;
-        for (const Model& m : MODELS) if (m.cat == carKind) cars.push_back(m.key);
         Vector3 at = ENTITY::GET_ENTITY_COORDS(me, TRUE);
         at.x += 6 * dx; at.y += 6 * dy; at.z += 1.0f + 6 * dz;
-        Entity car;
-        if (!cars.empty() && spawnVehicle(cars[rand() % cars.size()], at, atan2f(-dx, dy), &car)) {
-            Vector3 v = at; v.x = dx * carSpeed; v.y = dy * carSpeed; v.z = dz * carSpeed + 4;
-            ENTITY::SET_ENTITY_VELOCITY(car, v);
-            shot.push_back(car);
-            if (shot.size() > 8) {  // pas plus de 8 voitures tirees a la fois
-                Entity old = shot.front(); shot.pop_front();
-                if (ENTITY::DOES_ENTITY_EXIST(old)) { ENTITY::SET_ENTITY_AS_MISSION_ENTITY(old, TRUE, TRUE); ENTITY::DELETE_ENTITY((Any)&old); }
-            }
-        }
+        Vector3 v = at; v.x = dx * carSpeed; v.y = dy * carSpeed; v.z = dz * carSpeed + 4;
+        if (launchCar(at, atan2f(-dx, dy), v)) lastCar = now;
     }
     if (!touched) return;
     if (fxPortal) { shootPortal(hit); return; }
@@ -361,10 +411,8 @@ void weaponTick() {
         FIRE::ADD_EXPLOSION(p, boomType, 0.5f, TRUE, FALSE, 0.3f);
     }
     if (gunMode == 12 && now - lastCar > 600) {  // fait apparaitre un vehicule a l'impact
-        lastCar = now;
-        std::vector<uint64_t> cars; for (const Model& m : MODELS) if (m.cat == carKind) cars.push_back(m.key);
-        Vector3 p = hit.pos; p.z += 1.0f; Entity car;
-        if (!cars.empty()) spawnVehicle(cars[rand() % cars.size()], p, atan2f(-dx, dy), &car);
+        Vector3 p = hit.pos; p.z += 1.0f; Vector3 still = p; still.x = still.y = still.z = 0;
+        if (launchCar(p, atan2f(-dx, dy), still)) lastCar = now;
         return;
     }
     if (fxMod) applyMod(hit, from, dx, dy, dz);
@@ -392,13 +440,18 @@ void weaponTick() {
 }
 // Petit cadre a cote du menu avec l'image de l'arme.
 void weaponPicture(uint32_t key, float x, float y, float w, float aspect) {
-    char id[12]; snprintf(id, sizeof id, "%08x", key);
-    int tex = thumbGet("weapon", id, 256);
-    if (key == PORTALPIC) { snprintf(id, sizeof id, "%08x", PISTOL); tex = portalTex >= 0 ? portalTex : thumbGet("weapon", id, 256); }
+    int tex = key == PORTALPIC ? (portalTex >= 0 ? portalTex : thumbOf(PISTOL)) : thumbOf(key);
     float h = w * aspect;
     drawRect(x - 0.002f, y - 0.004f, w + 0.004f, h + 0.008f, 0xC8102EFF);
     drawRect(x, y, w, h, 0x0D0B10F0);
-    if (tex >= 0) drawImage(tex, x, y, w, h, 1.0f);
+    if (tex >= 0) {  // garde les proportions de l'image dans le cadre
+        int iw = 0, ih = 0; float dw = w, dh = h;
+        if (getImageInfo(tex, &iw, &ih, nullptr, nullptr) && iw > 0 && ih > 0) {
+            dh = dw * aspect * ih / iw;
+            if (dh > h) { dw *= h / dh; dh = h; }
+        }
+        drawImage(tex, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh, 1.0f);
+    }
     else drawText(lang::tr(tex == -2 ? "Chargement..." : "Pas d'image").c_str(), x + w / 2, y + h / 2 - 0.01f, 0.018f, 0xFFFFFFFF, 1);
     drawText(lang::tr(key == PORTALPIC ? "Portal gun" : weaponName(key)).c_str(), x + w / 2, y + h + 0.008f, 0.018f, 0xFFFFFFFF, 1);
 }

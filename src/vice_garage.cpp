@@ -2,6 +2,7 @@
 #include "main.h"
 #include "natives.h"
 #include "weaponlist.h"
+#include "nativepictures.h"
 #include "hash64.h"
 #include "scenariolist.h"
 #include "cliplist.h"
@@ -1136,6 +1137,7 @@ BOOL WINAPI DllMain(HINSTANCE module, DWORD reason, LPVOID) {
         GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_PIN | GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (LPCWSTR)&hookThread, &pinned);
         CloseHandle(CreateThread(nullptr, 0, hookThread, nullptr, 0, nullptr));
         scriptRegister(module, script);
+        scriptRegisterAdditionalThread(module, feedCars);
     }
     if (reason == DLL_PROCESS_DETACH) scriptUnregister(self);
     return TRUE;
