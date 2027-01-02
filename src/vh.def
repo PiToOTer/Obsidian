@@ -45,3 +45,4 @@ spawnPed
 cameraViewModeSet
     scriptRegisterAdditionalThread
     getImageInfo
+    getTextWidth

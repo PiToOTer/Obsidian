@@ -119,6 +119,8 @@ void ask(const std::string& q, std::function<void(std::string)> done) { prompt =
 #include "weapons.inc"
 #include "player.inc"
 #include "world.inc"
+#include "tools.inc"
+#include "extra.inc"
 
 // ---- Le jeu ne reagit pas tant que le menu est ouvert ----
 void block() {
@@ -696,8 +698,11 @@ std::vector<Option> options() {
     std::vector<Option> o;
     // Les pages du menu inscrivent elles-memes leurs options.
     const int keep = page; std::vector<Row> none; collect = &o;
-    const int pages[][2] = {{15, 0}, {30, 1}, {30, 2}, {30, 3}, {30, 4}, {30, 5}, {30, 12}, {31, 1}, {31, 3}, {31, 4}, {31, 5}, {31, 6}, {32, 1}, {32, 2}, {32, 5}};
+    const int pages[][2] = {{15, 0}, {30, 1}, {30, 2}, {30, 3}, {30, 4}, {30, 5}, {30, 12}, {31, 1}, {31, 3}, {31, 4}, {31, 5}, {31, 6}, {32, 1}, {32, 2}, {32, 5}, {30, 20}, {31, 20}, {31, 21}, {32, 20}};
     for (auto& p : pages) { page = p[1]; worldRows(p[0], none); }
+    for (int p : {0, 1, 2, 3, 4}) { page = p; carRows(Menu{none}); }
+    for (int p : {0, 1, 2}) { page = p; toolRows(Menu{none}); }
+    page = 3; { std::vector<Option> own; collect = &own; toolRows(Menu{none}); own.pop_back(); collect = &o; for (auto& x : own) o.push_back(x); }
     collect = nullptr; page = keep;
     auto flag = [&](const char* key, bool* v) { o.push_back({key, [v] { return (int)*v; }, [v](int x) { *v = x != 0; }}); };
     auto value = [&](const char* key, int* v, int lo, int hi) { o.push_back({key, [v] { return *v; }, [=](int x) { if (x >= lo && x <= hi) *v = x; }}); };
@@ -708,7 +713,7 @@ std::vector<Option> options() {
     o.push_back({"Portal gun", [] { return (int)fxPortal; }, [](int x) { if ((x != 0) != fxPortal) setPortal(x != 0); }});
     value("Type d'explosion", &boomType, 0, 39); value("Canon", &carKind, 0, 8); value("Vitesse du canon", &carSpeed, 20, 200);
     value("Pistolet special", &gunMode, 0, 12); value("Mod d'arme", &fxMod, 0, MODCOUNT); value("Arme des gardes", &guardGun, 0, 1); value("Si on m'attaque", &wPunish, 0, 4);
-    o.push_back({"Gravite", [] { return wGravity; }, [](int x) { if (x < 0 || x > 3 || x == wGravity) return; wGravity = x; MISC::SET_GRAVITY_LEVEL(x); }});
+    o.push_back({"Gravite", [] { return wGravity; }, [](int x) { if (x < 0 || x > 3 || x == wGravity) return; setGravity(x); }});
     // Heure et meteo : seulement si le joueur les a imposees (-1 : laisser celles du jeu).
     o.push_back({"Heure", [] { return wFreezeClock ? wHour : -1; }, [](int x) { if (x < 0 || x > 23) return; wHour = x; CLOCK::SET_CLOCK_TIME(x, 0, 0, FALSE); }});
     o.push_back({"Meteo", [] { return wWeatherSet ? wWeather : -1; }, [](int x) {
@@ -805,6 +810,8 @@ void showModel(const Model& m) {
     show(m.key, plate, nullptr);
     if (m.preset && previewModel) addVehiclePart(preview, m.preset);
 }
+void favouriteRows(std::vector<Row>& r);
+void settingRows(std::vector<Row>& r);
 std::vector<Row> rows() {
     std::vector<Row> r;
     auto act = [&](const std::string& label, std::function<void()> f) { r.push_back({label, f, nullptr, "", nullptr}); };
@@ -821,6 +828,7 @@ std::vector<Row> rows() {
             VEHICLE::SET_VEHICLE_FIXED(v); VEHICLE::SET_VEHICLE_DIRT_LEVEL(v, 0.0f); GRAPHICS::WASH_DECALS_FROM_VEHICLE(v, 1.0f);
             say("Voiture reparee et lavee");
         });
+        act("Options du vehicule  >", [] { side = 34; page = 0; sel = 0; hist.clear(); });
         act("Conduite  >", [] { side = 2; page = 0; sel = 0; });
         act("Mes voitures  >", [] { side = 3; page = 0; sel = 0; });
     }
@@ -860,6 +868,10 @@ std::vector<Row> rows() {
         r.push_back({"Reglages d'origine", [] { if (armed) { weaponStatClear(armed, nullptr); say("Arme d'origine"); } }, nullptr, "", nullptr, armed});
     }
     worldRows(side, r);
+    if (side == 33) toolRows(Menu{r});
+    if (side == 34) carRows(Menu{r});
+    if (side == 60) favouriteRows(r);
+    if (side == 61) settingRows(r);
     if (side == 14)
         for (int i = 0; i < MODCOUNT; ++i)
             act(std::string(MODS[i]) + (fxMod == i + 1 ? " : ACTIF" : ""), [i] { fxMod = fxMod == i + 1 ? 0 : i + 1; marked = false; });
@@ -982,139 +994,6 @@ std::vector<Row> rows() {
     return r;
 }
 
-// Crochets Windows : le jeu lit le clavier sans passer par ViceHook, on coupe donc a la source.
-bool gameInFront() {
-    DWORD pid = 0;
-    GetWindowThreadProcessId(GetForegroundWindow(), &pid);
-    return pid == GetCurrentProcessId();
-}
-LRESULT CALLBACK keyHook(int code, WPARAM w, LPARAM l) {
-    if (code == HC_ACTION && (w == WM_KEYDOWN || w == WM_SYSKEYDOWN) && gameInFront()) {
-        DWORD k = ((KBDLLHOOKSTRUCT*)l)->vkCode;
-        bool active = GetTickCount64() < menuUntil;
-        bool system = k == VK_LWIN || k == VK_RWIN || k == VK_TAB || k == VK_LMENU || k == VK_RMENU || k == VK_F4;
-        bool nav = k == VK_UP || k == VK_DOWN || k == VK_LEFT || k == VK_RIGHT || k == VK_RETURN || k == VK_BACK ||
-                   k == VK_NUMPAD0 || k == VK_NUMPAD2 || k == VK_NUMPAD4 || k == VK_NUMPAD5 || k == VK_NUMPAD6 || k == VK_NUMPAD8;
-        if ((active && !system && (nav || typing)) || k == VK_F3) {
-            { std::lock_guard<std::mutex> g(keyLock); keys.push_back(k); }
-            return 1;  // le jeu ne voit pas la touche
-        }
-    }
-    return CallNextHookEx(nullptr, code, w, l);
-}
-DWORD WINAPI hookThread(void*) {
-    SetWindowsHookExW(WH_KEYBOARD_LL, keyHook, self, 0);
-    MSG m;
-    while (GetMessageW(&m, nullptr, 0, 0) > 0) DispatchMessageW(&m);
-    return 0;
-}
-
-const int SIDES[] = {-1, 10, 30, 31, 32, 4, 5, 50, 40};
-const int TABS = sizeof SIDES / sizeof *SIDES;
-void frame() {
-    for (;;) {
-        DWORD k;
-        { std::lock_guard<std::mutex> g(keyLock); if (keys.empty()) break; k = keys.front(); keys.pop_front(); }
-        if (!typedDone) {  // pave numerique, comme Stand
-            if (k == VK_NUMPAD8) k = VK_UP; else if (k == VK_NUMPAD2) k = VK_DOWN;
-            else if (k == VK_NUMPAD4) k = VK_LEFT; else if (k == VK_NUMPAD6) k = VK_RIGHT;
-            else if (k == VK_NUMPAD5) k = VK_RETURN; else if (k == VK_NUMPAD0) k = VK_BACK;
-        }
-        if (typedDone) {
-            if (k == VK_RETURN) { auto f = typedDone; typedDone = nullptr; f(typed); }
-            else if (k == VK_ESCAPE) typedDone = nullptr;
-            else if (k == VK_BACK) { if (!typed.empty()) typed.pop_back(); }
-            else if ((k >= 'A' && k <= 'Z') || (k >= '0' && k <= '9') || k == VK_SPACE) typed += (char)k;
-            else if (k >= VK_NUMPAD0 && k <= VK_NUMPAD9) typed += (char)('0' + k - VK_NUMPAD0);
-            continue;
-        }
-        if (k == VK_F3) { if (opened) { revert(); if (side == 1 && page == 2) { page = 1; sel = 0; } } opened = !opened; if (!opened) { clearPreview(); freeze(false); } continue; }
-        if (!opened) continue;
-        if (!inside) {  // barre de gauche
-            if (k == VK_UP || k == VK_DOWN) { tab = (tab + (k == VK_UP ? TABS - 1 : 1)) % TABS; side = SIDES[tab]; page = 0; sel = 0; }
-            if (k == VK_RETURN || k == VK_RIGHT) { side = SIDES[tab]; sel = 0; page = 0; hist.clear();
-                inside = true; }
-            if (k == VK_BACK) { opened = false; clearPreview(); freeze(false); }
-            continue;
-        }
-        if (k == VK_BACK) {
-            revert();
-            if (side == 1 && page == 2) { page = 1; sel = 0; }
-            else if (side >= 30 && side <= 32 && !hist.empty()) { page = hist.back().first; sel = hist.back().second; hist.pop_back(); }
-            else if (page) { sel = side == 0 ? category : side == 11 ? wgroup : 0; page = 0; }
-            else if (side >= 11 && side <= 15) { sel = side - 11; side = 10; }
-            else if (side >= 0 && side <= 3) { sel = side; side = -1; }
-            else inside = false;
-            clearPreview(); continue;
-        }
-        auto r = rows(); int n = r.size();
-        if (!n) continue;
-        if (sel >= n) sel = n - 1;
-        if (k == VK_UP) sel = (sel + n - 1) % n;
-        if (k == VK_DOWN) sel = (sel + 1) % n;
-        if ((k == VK_LEFT || k == VK_RIGHT) && r[sel].move) r[sel].move(k == VK_LEFT ? -1 : 1);
-        else if ((k == VK_LEFT || k == VK_RIGHT) && n > 12) { sel += k == VK_LEFT ? -12 : 12; sel = sel < 0 ? 0 : sel >= n ? n - 1 : sel; }  // page par page
-        if (k == VK_RETURN && r[sel].ok) r[sel].ok();
-    }
-    if (messageFrames > 0) { --messageFrames; drawText(lang::tr(message).c_str(), 0.5f, 0.9f, 0.025f, 0xFFFFFFFF, 1); }
-    speedometer();
-    weaponTick();
-    playerTick();
-    worldTick();
-    prewarm();
-    if (opened && side == 11 && page == 1) preloadGroup(wgroup);
-    checkEffect();
-    if (previewWait && --previewWait == 0) finishPreview();
-    if (opened) follow();
-    if (!opened) { menuUntil = 0; return; }
-    block(); typing = (bool)typedDone;
-    auto r = rows(); int n = r.size();
-    if (sel >= n) sel = n ? n - 1 : 0;
-    // Apercu immediat : des que la selection se pose sur une voiture.
-    std::string id = inside && n ? r[sel].id : "";
-    if (id != wanted) { wanted = id; stable = 0; } else ++stable;
-    if (!id.empty() && id != shown && stable >= (id[0] == 'p' ? 3 : 14) && !typedDone) { r[sel].view(); shown = id; }
-    // Disposition : banniere, barre laterale, liste. Rouge et noir.
-    float aspect = 16.0f / 9.0f;
-    HWND w = GetForegroundWindow(); RECT rc;
-    if (w && GetClientRect(w, &rc) && rc.bottom) aspect = (float)rc.right / rc.bottom;
-    const float X = ux, Y = uy, W = 0.36f * scale, SIDE = 0.10f * scale, ROW = 0.04f * scale;
-    const float IW = W, H = banner >= 0 ? IW * aspect * 412 / 816 : 0.07f * scale, TOP = Y + H + 0.008f * scale;
-    const uint32_t RED = 0xC8102EFF, DARK = 0x0D0B10F0, PANEL = 0x1C1217EE, WHITE = 0xFFFFFFFF;
-    drawRect(X - 0.003f, Y - 0.005f, W + 0.006f, H + 0.010f, RED);
-    drawRect(X, Y, W, H, DARK);
-    if (banner >= 0) drawImage(banner, X + (W - IW) / 2, Y, IW, H, 1.0f);  // image entiere ; le nom est dessus
-    else drawText("OBSIDIAN", X + W / 2, Y + H / 2 - 0.017f * scale, 0.032f * scale, WHITE, 1);
-    const char* tabs[] = {"Vehicule", "Arme", "Joueur", "Monde", "Jeu", "Compteur", "Position HUD", "Profils", "Langue"};
-    for (int i = 0; i < TABS; ++i) {
-        bool on = tab == i;
-        drawRect(X, TOP + ROW * i, SIDE, ROW - 0.001f, on ? (inside ? 0x6E0A1AFF : RED) : DARK);
-        drawText(lang::tr(tabs[i]).c_str(), X + 0.008f * scale, TOP + ROW * i + 0.009f * scale, 0.020f * scale, WHITE, 0);
-    }
-    const float LX = X + SIDE + 0.004f * scale, LW = W - SIDE - 0.004f * scale;
-    int first = inside && sel > 11 ? sel - 11 : 0;
-    static float cursor = -1;  // le surlignage glisse d'une ligne a l'autre
-    for (int i = first; i < n && i < first + 12; ++i) drawRect(LX, TOP + ROW * (i - first), LW, ROW - 0.001f, PANEL);
-    if (inside && n) {
-        float goal = TOP + ROW * (sel - first), k = MISC::GET_FRAME_TIME() * 20;
-        if (cursor < 0 || fabsf(goal - cursor) > ROW * 3 || k > 1) cursor = goal; else cursor += (goal - cursor) * k;
-        drawRect(LX, cursor, LW, ROW - 0.001f, RED);
-    } else cursor = -1;
-    for (int i = first; i < n && i < first + 12; ++i) {
-        float y = TOP + ROW * (i - first);
-        // noms du jeu tres longs : on garde le debut et la fin (les lettres russes sont plus larges)
-        const std::string lab = lang::shorten(lang::tr(r[i].label), lang::current() == lang::RU ? 36 : 40);
-        drawText(lab.c_str(), LX + 0.008f * scale, y + 0.009f * scale, 0.020f * scale, WHITE, 0);
-    }
-    if (inside && n > 12) drawText((std::to_string(sel + 1) + " / " + std::to_string(n) + "   " + lang::tr("gauche / droite : page")).c_str(), X + W, TOP + ROW * 12 + 0.035f * scale, 0.018f * scale, WHITE, 2);
-    if (side == 1 && page == 2) drawText(lang::tr("Entree : garder   Retour : annuler").c_str(), LX, TOP + ROW * 12 + 0.01f, 0.022f * scale, WHITE, 0);
-    if (inside && sel < n && r[sel].pic) {
-        float pw = 0.11f * scale, px = X + W + 0.012f;
-        if (px + pw > 1) px = X - pw - 0.012f;
-        weaponPicture(r[sel].pic, px, TOP, pw, aspect);
-    }
-    if (typedDone) drawText((lang::tr(prompt) + " : " + typed + "_").c_str(), LX, TOP + ROW * 12 + 0.01f, 0.025f * scale, 0xFF4D5EFF, 0);
-}
 void loadBanner() {
     wchar_t p[600]; GetModuleFileNameW(self, p, 600);
     std::wstring dir = p; dir = dir.substr(0, dir.find_last_of(L"\\/") + 1) + L"Obsidian_banniere.png";
@@ -1127,7 +1006,7 @@ void loadBanner() {
         portalTex = createTexture(u);
     }
 }
-void script() { importOldFiles(); lang::load(langFile()); load(); loadDead(); settings(false); meterSettings(false); profilesFile(false); loadBanner(); loadMeter(); positions(false); for (;;) { frame(); scriptWait(0); } }
+#include "shell.inc"
 }  // namespace
 
 BOOL WINAPI DllMain(HINSTANCE module, DWORD reason, LPVOID) {

@@ -272,12 +272,14 @@ struct Menu {
             *v += d * step; *v = *v < lo ? lo : *v > hi ? hi : *v; if (after) after(); }); }
 };
 
+void playerMore(Menu m); void worldMore(Menu m); void gameMore(Menu m); void weaponMore(Menu m); void setGravity(int level);
 void playerRows(Menu m) {
+    if (page >= 20) return playerMore(m);
     Ped me = PLAYER::PLAYER_PED_ID(); (void)me;
     if (page == 0) {
         m.act(std::string("Never wanted : ") + (neverWanted ? "OUI" : "non"), [] { setNeverWanted(!neverWanted); });
         m.sub("Sante", 1); m.sub("Deplacement", 2); m.sub("Apparence", 3); m.sub("Police et passants", 4);
-        m.sub("Animations", 5); m.sub("Gardes du corps", 12);
+        m.sub("Animations", 5); m.sub("Gardes du corps", 12); m.sub("Joueur, suite", 20);
     } else if (page == 1) {
         m.flip("Invincible", &pGod, [](bool on) { if (!on) { Ped me = PLAYER::PLAYER_PED_ID(); ENTITY::SET_ENTITY_INVINCIBLE(me, FALSE); ENTITY::SET_ENTITY_CAN_BE_DAMAGED(me, TRUE); } });
         m.flip("Demi-invincible (soin continu)", &pDemi);
@@ -361,14 +363,16 @@ void weaponExtraRows(Menu m) {
     m.flip("Balles a tete chercheuse", &aMagic);
     m.flip("Tir automatique sur la cible visee", &aTrigger);
     m.flip("Super coups au corps a corps", &aMelee);
+    weaponMore(m);
     m.act("Vider les munitions", [] { for (const VhAmmo& a : held()) pedAmmoSet(PLAYER::PLAYER_PED_ID(), a.weapon, 0, 0); say("Munitions videes"); });
     m.act("Munitions au max", [] { for (const VhAmmo& a : held()) pedAmmoSet(PLAYER::PLAYER_PED_ID(), a.weapon, a.magazineSize, 9999); say("Munitions remplies"); });
 }
 
 void worldMenu(Menu m) {
+    if (page >= 20) return worldMore(m);
     if (page == 0) {
         m.sub("Teleportation", 6); m.sub("Temps et meteo", 1); m.sub("Circulation et nettoyage", 3);
-        m.sub("Passants", 4); m.sub("ESP (reperage)", 5); m.sub("Creer des objets", 11); m.sub("Creer des personnages", 14);
+        m.sub("Passants", 4); m.sub("ESP (reperage)", 5); m.sub("Creer des objets", 11); m.sub("Creer des personnages", 14); m.sub("Ambiance et vent", 20); m.sub("Punitions et nettoyage", 21); m.sub("Marqueur", 22);
     } else if (page == 1) {
         m.choose("Heure : < " + std::to_string(wHour) + " h >", [](int d) { wHour = (wHour + d + 24) % 24; CLOCK::SET_CLOCK_TIME(wHour, 0, 0, FALSE); });
         m.flip("Figer l'heure", &wFreezeClock, [](bool on) { CLOCK::PAUSE_CLOCK(on ? TRUE : FALSE, FALSE); });
@@ -381,7 +385,7 @@ void worldMenu(Menu m) {
         m.number("Pluie", &wRain, 1, 0, 4, " / 4", [] { MISC::SET_RAIN(wRain * 0.25f); });
         m.act("Un eclair", [] { MISC::FORCE_LIGHTNING_FLASH(); });
         m.flip("Eclairs en continu", &wStorm);
-        m.choose(std::string("Gravite : < ") + GRAVITIES[wGravity] + " >", [](int d) { wGravity = (wGravity + d + 4) % 4; MISC::SET_GRAVITY_LEVEL(wGravity); });
+        m.choose(std::string("Gravite : < ") + GRAVITIES[wGravity] + " >", [](int d) { setGravity((wGravity + d + 4) % 4); });
         m.number("Niveau de l'eau", &wWater, 2, -20, 20, " m", [] { waterLevel(wWater); });
         m.number("Force des vagues (-1 = jeu)", &wWaves, 1, -1, 10, "", [] { waves(wWaves); });
         m.flip("Couper les lumieres lointaines", &wFarLights, [](bool on) { distantLights(on); });
@@ -454,8 +458,9 @@ void worldMenu(Menu m) {
 }
 
 void gameRows(Menu m) {
+    if (page >= 20) return gameMore(m);
     if (page == 0) {
-        m.sub("Camera", 1); m.sub("Ecran et filtres", 2); m.sub("Divers", 5);
+        m.sub("Camera", 1); m.sub("Ecran et filtres", 2); m.sub("Divers", 5); m.sub("Informations a l'ecran", 20); m.sub("Radio, photo et Snake", 21);
     } else if (page == 1) {
         m.act(std::string("Camera libre") + (freeCam ? " : OUI" : " : non"), [] { setFreeCam(!freeCam); });
         m.number("Vitesse de la camera libre", &gCamSpeed, 4, 4, 80);

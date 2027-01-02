@@ -11,9 +11,14 @@ A mod menu for **GTA VI story mode on PC**, running on [ViceHook](https://github
 >
 > **Télécharge Obsidian uniquement depuis [cette page GitHub](https://github.com/PiToOTer/Obsidian/releases).** Des sites ont republié le mod en me créditant. Seul le lien GitHub est garanti sûr : je ne suis pas responsable des fichiers téléchargés ailleurs.
 
-> **Obsidian 1.1.1** shows the weapon pictures at once and makes the car cannon smooth. See the [changelog](CHANGELOG.md). More versions are on the way. If you find a bug or have an idea, open an [issue](https://github.com/PiToOTer/Obsidian/issues).
+> **Obsidian 1.2.0** adds many new options: command box, favourites and hotkeys, advanced driving, autopilot, aim assist, world editor, 3D beacons and more. See the [changelog](CHANGELOG.md). More versions are on the way. If you find a bug or have an idea, open an [issue](https://github.com/PiToOTer/Obsidian/issues).
 
-![The Obsidian menu in game](images/screenshot-1.png)
+<p>
+<img src="images/screenshot-vehicle.png" width="49%" alt="Vehicle options">
+<img src="images/screenshot-world.png" width="49%" alt="World menu">
+<img src="images/screenshot-game.png" width="49%" alt="Game menu">
+<img src="images/screenshot-tools.png" width="49%" alt="Tools menu">
+</p>
 
 ## Features
 
@@ -21,6 +26,10 @@ A mod menu for **GTA VI story mode on PC**, running on [ViceHook](https://github
 - **Weapons**: weapon picker, saved loadouts, ammo, recoil and spread settings, shooting options and "fun" guns
 - **Player**: health, movement, flight, wanted level, animations and bodyguards
 - **World**: time, weather, gravity, traffic, teleports, object and character spawning
+- **Driving**: invincible car, boost, car jump, flying car, remote car, advanced driving, autopilot
+- **Tools**: world editor, 3D beacons, advanced ESP, interaction with what you aim at
+- **Commands**: press **F6** and type a command, a car, a weapon or a place; **F7** adds the line to favourites, **F8** gives it a hotkey
+- **Extras**: on-screen information, radio, photos and Snake
 - **Display**: free camera, image filters, speedometer, movable and resizable menu
 - **Speedometer**: live digital dial that blends into the game; move it, resize it, change its opacity
 - **Profiles**: save your options under a name, then load, update, rename or delete them
@@ -59,7 +68,7 @@ This list comes from what ViceHook supports. Obsidian itself has not been tested
 ## Install by hand
 
 1. Install [ViceHook](https://github.com/0x000NULL/vicehook/releases/latest) and close the game.
-2. Download `Obsidian-1.1.1.zip` from [Releases](https://github.com/PiToOTer/Obsidian/releases/latest).
+2. Download `Obsidian-1.2.0.zip` from [Releases](https://github.com/PiToOTer/Obsidian/releases/latest).
 3. Copy its contents into the folder that contains `ViceHook.dll`.
 4. Start story mode and press **F3**. Move with the arrow keys or the numpad, confirm with Enter, go back with Backspace.
 
