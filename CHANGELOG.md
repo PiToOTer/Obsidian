@@ -7,7 +7,7 @@
 - Player: character stats (walking and swimming speed, maximum health, damage resistance, punch strength, stamina, focus)
 - Ten new languages: Spanish, German, Italian, Portuguese, Dutch, Polish, Turkish, Chinese, Japanese and Korean
 
-This version has not been tested in game yet, and the ten new translations have not been checked by native speakers. Please report problems in the issues.
+The ten new translations have not been checked by native speakers yet. Please report mistakes in the issues.
 
 ## 1.2.0
 
