@@ -29,8 +29,41 @@ uint32_t pickColour(int i, int shift) {
     return R[s % 6] << 16 | G[s % 6] << 8 | B[s % 6];
 }
 
+// ---- Statistiques du personnage ----
+int stSpeed = 100, stLife = 0, stResist = 0, stPunch = 1, stSwim = 100; bool stStamina = false, stFocus = false;
+void statRows(Menu m) {
+    m.number("Vitesse a pied", &stSpeed, 5, 100, 150, " %", [] { if (stSpeed == 100) PED::SET_PED_MOVE_RATE_OVERRIDE(PLAYER::PLAYER_PED_ID(), 1.0f); });
+    m.number("Vitesse de nage", &stSwim, 25, 100, 400, " %");
+    m.number("Vie maximum du personnage (0 = jeu)", &stLife, 100, 0, 5000, "", [] { Ped me = PLAYER::PLAYER_PED_ID();
+        const int n = stLife ? stLife : 200; PED::SET_PED_MAX_HEALTH(me, n); ENTITY::SET_ENTITY_MAX_HEALTH(me, n); ENTITY::SET_ENTITY_HEALTH(me, n, Entity{}, FALSE, FALSE); });
+    m.number("Resistance aux degats", &stResist, 10, 0, 90, " %");
+    m.number("Force des coups", &stPunch, 1, 1, 10, " x");
+    m.flip("Endurance toujours pleine", &stStamina);
+    m.flip("Concentration toujours pleine", &stFocus);
+    m.act("Statistiques d'origine", [] { Ped me = PLAYER::PLAYER_PED_ID(); PED::SET_PED_MOVE_RATE_OVERRIDE(me, 1.0f);
+        if (stLife) { PED::VI_RESET_PED_MAX_HEALTH(me); }
+        stSpeed = stSwim = 100; stLife = stResist = 0; stPunch = 1; stStamina = stFocus = false; say("Statistiques d'origine"); });
+}
+void statTick() {
+    static int last = 0;
+    Ped me = PLAYER::PLAYER_PED_ID(); if (ENTITY::IS_ENTITY_DEAD(me)) { last = 0; return; }
+    if (stSpeed != 100) PED::SET_PED_MOVE_RATE_OVERRIDE(me, stSpeed / 100.0f);
+    if (stStamina) PED::_RESTORE_PED_STAMINA(me, 100.0f);
+    if (stFocus && PLAYER::VI_GET_PLAYER_SPECIAL_ABILITY_AMOUNT(me, 0) < 100.0f) PLAYER::VI_CHARGE_SPECIAL_ABILITY(me, 0, 100.0f, TRUE, FALSE);
+    if (stSwim > 100 && PED::IS_PED_SWIMMING(me) && (keyHeld('Z') || keyHeld('W'))) {
+        Vector3 v = ENTITY::GET_ENTITY_FORWARD_VECTOR(me); const float k = 2.0f * stSwim / 100; v.x *= k; v.y *= k; v.z = 0; ENTITY::SET_ENTITY_VELOCITY(me, v); }
+    int hp = ENTITY::GET_ENTITY_HEALTH(me);
+    if (stResist && last > hp) { hp += (last - hp) * stResist / 100; ENTITY::SET_ENTITY_HEALTH(me, hp, Entity{}, FALSE, FALSE); }
+    last = hp;
+    if (stPunch > 1) for (const Entity& p : nearby(VH_WORLD_PEDS, 3.0f))  // coup au corps a corps : degats multiplies
+        if (ENTITY::HAS_ENTITY_BEEN_DAMAGED_BY_ENTITY(p, me, TRUE, TRUE)) {
+            const int h = ENTITY::GET_ENTITY_HEALTH(p) - 15 * (stPunch - 1);
+            ENTITY::SET_ENTITY_HEALTH(p, h < 0 ? 0 : h, me, FALSE, FALSE); ENTITY::CLEAR_ENTITY_LAST_DAMAGE_ENTITY(p); }
+}
+
 // ---- Joueur ----
 void playerMore(Menu m) {
+    if (page == 21) return statRows(m);
     m.flip("Ceinture (ne pas tomber du vehicule)", &qBelt, [](bool on) { PED::SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE(PLAYER::PLAYER_PED_ID(), on ? 1 : 0); });
     m.flip("Reapparaitre ou je suis mort", &qRespawn);
     m.flip("Traverser les murs (en volant)", &qGhostMe);

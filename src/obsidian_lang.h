@@ -10,8 +10,9 @@
 
 namespace lang {
 
-enum Id { FR = 0, EN = 1, RU = 2, COUNT = 3 };
-inline const char* const kNames[COUNT] = {"Français", "English", "Русский"};
+enum Id { FR, EN, RU, ES, DE, IT, PT, NL, PL, TR, ZH, JA, KO, COUNT };
+inline const char* const kNames[COUNT] = {"Français", "English", "Русский", "Español", "Deutsch", "Italiano", "Português",
+    "Nederlands", "Polski", "Türkçe", "中文", "日本語", "한국어"};
 
 struct Row { const char* fr; const char* en; const char* ru; };
 inline const Row kRows[] = {
@@ -800,8 +801,31 @@ inline const Row kRows[] = {
     {"Profil supprime", "Profile deleted", "Профиль удалён"},
     {"Nom vide", "Empty name", "Пустое имя"},
     {"Ce nom existe deja", "This name already exists", "Такое имя уже есть"},
+    {"Bac a sable", "Sandbox", "Песочница"},
+    {"Tornade", "Tornado", "Торнадо"},
+    {"Trou noir", "Black hole", "Чёрная дыра"},
+    {"Pluie de meteores", "Meteor shower", "Метеоритный дождь"},
+    {"Tremblement de terre", "Earthquake", "Землетрясение"},
+    {"Zombies (les passants vous attaquent)", "Zombies (people attack you)", "Зомби (прохожие нападают)"},
+    {"Telekinesie (T : saisir, Y : lancer)", "Telekinesis (T: grab, Y: throw)", "Телекинез (T: взять, Y: бросить)"},
+    {"Super coup de poing", "Super punch", "Суперудар"},
+    {"Mode chaos", "Chaos mode", "Режим хаоса"},
+    {"Tout arreter", "Stop everything", "Остановить всё"},
+    {"Bac a sable arrete", "Sandbox stopped", "Песочница остановлена"},
+    {"Rien a saisir devant vous", "Nothing to grab in front of you", "Перед вами нечего взять"},
+    {"Statistiques du personnage", "Character stats", "Характеристики персонажа"},
+    {"Vitesse a pied", "Walking speed", "Скорость бега"},
+    {"Vitesse de nage", "Swimming speed", "Скорость плавания"},
+    {"Vie maximum du personnage (0 = jeu)", "Character max health (0 = game)", "Макс. здоровье (0 = игра)"},
+    {"Resistance aux degats", "Damage resistance", "Сопротивление урону"},
+    {"Force des coups", "Punch strength", "Сила удара"},
+    {"Endurance toujours pleine", "Stamina always full", "Выносливость всегда полная"},
+    {"Concentration toujours pleine", "Focus always full", "Концентрация всегда полная"},
+    {"Statistiques d'origine", "Original stats", "Исходные характеристики"},
 };
 
+#include "lang_extra.h"  // les dix autres langues, dans le meme ordre que kRows
+static_assert(sizeof kRows / sizeof *kRows == sizeof kExtra[0] / sizeof *kExtra[0], "relancer lang/build.py");
 inline int& current() { static int id = FR; return id; }
 
 inline const char* find(const std::string& s) {
@@ -812,6 +836,7 @@ inline const char* find(const std::string& s) {
     }();
     auto it = map.find(s);
     if (it == map.end()) return nullptr;
+    if (current() >= ES) return kExtra[current() - ES][it->second - kRows];
     return current() == EN ? it->second->en : it->second->ru;
 }
 
@@ -998,7 +1023,8 @@ inline std::string accents(const std::string& s) {
     flush();
     static const char* P[][2] = {{" a distance", " à distance"}, {" a moi", " à moi"}, {" a l'", " à l'"}, {" a Snake", " à Snake"}, {" a main", " à main"}, {"Reapparaître ou", "Réapparaître où"}, {"Réapparaître ou ", "Réapparaître où "}, {"jusqu'a ", "jusqu'à "}, {" a prendre", " à prendre"}, {" a tête", " à tête"}, {" a voitures", " à voitures"}, {" a fond", " à fond"},
         {" a enregistrer", " à enregistrer"}, {" a la ", " à la "}, {" a l'", " à l'"}, {" a proximite", " à proximité"}, {" a une ", " à une "}, {" a pompe", " à pompe"}, {" a gravité", " à gravité"}, {" a corps", " à corps"}, {"Aller a ", "Aller à "},
-        {"Page haut", "Page préc."}, {" / bas : choisir   Fin", " / suiv. : choisir   Fin"}, {" / bas choisit", " / suiv. choisit"}, {"ou je suis", "où je suis"}, {"Posez, ", "Posez, "}};
+        {"Bac a sable", "Bac à sable"}, {"Vitesse a pied", "Vitesse à pied"}, {"meteores", "météores"}, {"Telekinesie", "Télékinésie"}, {"Resistance aux degats", "Résistance aux dégâts"},
+        {"Tout arreter", "Tout arrêter"}, {"Rien a saisir", "Rien à saisir"}, {"sable arrete", "sable arrêté"}, {"Page haut", "Page préc."}, {" / bas : choisir   Fin", " / suiv. : choisir   Fin"}, {" / bas choisit", " / suiv. choisit"}, {"ou je suis", "où je suis"}, {"Posez, ", "Posez, "}};
     for (auto& p : P) for (size_t at = 0; (at = o.find(p[0], at)) != std::string::npos; at += strlen(p[1])) o.replace(at, strlen(p[0]), p[1]);
     return o;
 }
@@ -1056,6 +1082,16 @@ inline int systemLang() {
     switch (PRIMARYLANGID(GetUserDefaultUILanguage())) {
         case LANG_FRENCH: return FR;
         case LANG_RUSSIAN: return RU;
+        case LANG_SPANISH: return ES;
+        case LANG_GERMAN: return DE;
+        case LANG_ITALIAN: return IT;
+        case LANG_PORTUGUESE: return PT;
+        case LANG_DUTCH: return NL;
+        case LANG_POLISH: return PL;
+        case LANG_TURKISH: return TR;
+        case LANG_CHINESE: return ZH;
+        case LANG_JAPANESE: return JA;
+        case LANG_KOREAN: return KO;
         default: return EN;
     }
 }

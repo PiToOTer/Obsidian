@@ -2,7 +2,7 @@
 
 # Obsidian
 
-A mod menu for **GTA VI story mode on PC**, running on [ViceHook](https://github.com/0x000NULL/vicehook). The menu is available in **English, French and Russian**.
+A mod menu for **GTA VI story mode on PC**, running on [ViceHook](https://github.com/0x000NULL/vicehook). The menu is available in **13 languages**.
 
 **Story mode only.** Obsidian is not made for online play. Requests for online features will be declined.
 
@@ -11,7 +11,7 @@ A mod menu for **GTA VI story mode on PC**, running on [ViceHook](https://github
 >
 > **Télécharge Obsidian uniquement depuis [cette page GitHub](https://github.com/PiToOTer/Obsidian/releases).** Des sites ont republié le mod en me créditant. Seul le lien GitHub est garanti sûr : je ne suis pas responsable des fichiers téléchargés ailleurs.
 
-> **Obsidian 1.2.0** adds many new options: command box, favourites and hotkeys, advanced driving, autopilot, aim assist, world editor, 3D beacons and more. See the [changelog](CHANGELOG.md). More versions are on the way. If you find a bug or have an idea, open an [issue](https://github.com/PiToOTer/Obsidian/issues).
+> **Obsidian 1.3.0** adds gamepad support, a Sandbox tab, character stats and ten new languages. See the [changelog](CHANGELOG.md). More versions are on the way. If you find a bug or have an idea, open an [issue](https://github.com/PiToOTer/Obsidian/issues).
 
 <p>
 <img src="images/screenshot-vehicle.png" width="49%" alt="Vehicle options">
@@ -33,7 +33,7 @@ A mod menu for **GTA VI story mode on PC**, running on [ViceHook](https://github
 - **Display**: free camera, image filters, speedometer, movable and resizable menu
 - **Speedometer**: live digital dial that blends into the game; move it, resize it, change its opacity
 - **Profiles**: save your options under a name, then load, update, rename or delete them
-- **Language**: English, French or Russian. It follows Windows the first time; change it in the last tab ("Language"). Names of cars, parts, places and animations stay as they are in the game.
+- **Language**: English, French, Russian, Spanish, German, Italian, Portuguese, Dutch, Polish, Turkish, Chinese, Japanese or Korean. It follows Windows the first time; change it in the last tab ("Language"). Names of cars, parts, places and animations stay as they are in the game.
 
 ## Install with the launcher (easiest)
 
@@ -68,7 +68,7 @@ This list comes from what ViceHook supports. Obsidian itself has not been tested
 ## Install by hand
 
 1. Install [ViceHook](https://github.com/0x000NULL/vicehook/releases/latest) and close the game.
-2. Download `Obsidian-1.2.0.zip` from [Releases](https://github.com/PiToOTer/Obsidian/releases/latest).
+2. Download `Obsidian-1.3.0.zip` from [Releases](https://github.com/PiToOTer/Obsidian/releases/latest).
 3. Copy its contents into the folder that contains `ViceHook.dll`.
 4. Start story mode and press **F3**. Move with the arrow keys or the numpad, confirm with Enter, go back with Backspace.
 

@@ -41,8 +41,8 @@ Look look(const Row& r) {
 
 // ---- References : une ligne retrouvee par sa page et son nom ----
 struct Ref { int side, page; std::string name; int vk; };
-const int PAGES[][2] = {{-1, 0}, {34, 0}, {34, 1}, {34, 2}, {34, 3}, {34, 4}, {2, 0}, {10, 0}, {11, 0}, {12, 0}, {13, 0}, {14, 0}, {15, 0}, {30, 0}, {30, 1}, {30, 2}, {30, 3}, {30, 4}, {30, 5}, {30, 12}, {30, 20},
-    {31, 1}, {31, 3}, {31, 4}, {31, 5}, {31, 6}, {31, 10}, {31, 11}, {31, 14}, {31, 20}, {31, 21}, {31, 22}, {32, 1}, {32, 2}, {32, 5}, {32, 20}, {32, 21}, {33, 0}, {33, 1}, {33, 2}, {33, 3}, {4, 0}, {61, 0}};
+const int PAGES[][2] = {{-1, 0}, {34, 0}, {34, 1}, {34, 2}, {34, 3}, {34, 4}, {2, 0}, {10, 0}, {11, 0}, {12, 0}, {13, 0}, {14, 0}, {15, 0}, {30, 0}, {30, 1}, {30, 2}, {30, 3}, {30, 4}, {30, 5}, {30, 12}, {30, 20}, {30, 21},
+    {31, 1}, {31, 3}, {31, 4}, {31, 5}, {31, 6}, {31, 10}, {31, 11}, {31, 14}, {31, 20}, {31, 21}, {31, 22}, {32, 1}, {32, 2}, {32, 5}, {32, 20}, {32, 21}, {33, 0}, {33, 1}, {33, 2}, {33, 3}, {4, 0}, {61, 0}, {62, 0}};
 bool known(int s, int p) { for (auto& x : PAGES) if (x[0] == s && x[1] == p) return true; return false; }
 template <class F> void onPage(int s, int p, F f) {  // execute sur une autre page, puis revient
     const int ks = side, kp = page, kl = sel; const auto kh = hist;
@@ -214,8 +214,8 @@ void hotkeyTick(bool busy) {
 }
 
 // ---- Navigation ----
-const int SIDES[] = {-1, 10, 30, 31, 32, 4, 5, 50, 40, 60, 33, 61};
-const char* TABNAMES[] = {"Vehicule", "Arme", "Joueur", "Monde", "Jeu", "Compteur", "Position HUD", "Profils", "Langue", "Favoris", "Outils", "Reglages"};
+const int SIDES[] = {-1, 10, 30, 31, 32, 4, 5, 50, 40, 60, 33, 62, 61};
+const char* TABNAMES[] = {"Vehicule", "Arme", "Joueur", "Monde", "Jeu", "Compteur", "Position HUD", "Profils", "Langue", "Favoris", "Outils", "Bac a sable", "Reglages"};
 const int TABS = sizeof SIDES / sizeof *SIDES;
 std::vector<std::string> trail;  // chemin affiche en haut
 void closeMenu() { revert(); if (side == 1 && page == 2) { page = 1; sel = 0; } opened = false; clearPreview(); freeze(false); }
@@ -317,7 +317,10 @@ void drawMenu() {
     for (int i = 0; i < TABS; ++i) {
         bool on = tab == i;
         drawRect(X, TOP + ROW * i, SIDE, ROW - 0.001f, on ? (inside ? 0x6E0A1AFF : RED) : DARK);
-        drawText(lang::tr(TABNAMES[i]).c_str(), X + 0.008f * scale, TOP + ROW * i + 0.009f * scale, 0.020f * scale, WHITE, 0);
+        const std::string name = lang::tr(TABNAMES[i]);  // un nom long est reduit pour tenir dans la barre
+        float size = 0.020f * scale; const float wide = getTextWidth(name.c_str(), size), room = SIDE - 0.012f * scale;
+        if (wide > room) size *= room / wide;
+        drawText(name.c_str(), X + 0.008f * scale, TOP + ROW * i + 0.009f * scale, size, WHITE, 0);
     }
     const float LX = X + SIDE + 0.004f * scale, LW = W - SIDE - 0.004f * scale;
     int first = inside && sel > 11 ? sel - 11 : 0;
@@ -331,8 +334,10 @@ void drawMenu() {
     for (int i = first; i < n && i < first + 12; ++i) {
         float y = TOP + ROW * (i - first);
         // noms du jeu tres longs : on garde le debut et la fin (les lettres russes sont plus larges)
-        const std::string lab = lang::shorten(lang::tr(r[i].label), lang::current() == lang::RU ? 36 : 40);
-        drawText(lab.c_str(), LX + 0.008f * scale, y + 0.009f * scale, 0.020f * scale, WHITE, 0);
+        const std::string lab = lang::shorten(lang::tr(r[i].label), lang::current() >= lang::ZH ? 24 : lang::current() == lang::RU ? 36 : 40);
+        float size = 0.020f * scale; const float wide = getTextWidth(lab.c_str(), size), room = LW - 0.014f * scale;
+        if (wide > room) size *= room / wide;
+        drawText(lab.c_str(), LX + 0.008f * scale, y + 0.009f * scale, size, WHITE, 0);
     }
     if (inside && n > 12) drawText((std::to_string(sel + 1) + " / " + std::to_string(n) + "   " + lang::tr("gauche / droite : page")).c_str(), X + W, TOP + ROW * 12 + 0.035f * scale, 0.018f * scale, WHITE, 2);
     if (side == 1 && page == 2) drawText(lang::tr("Entree : garder   Retour : annuler").c_str(), LX, TOP + ROW * 12 + 0.01f, 0.022f * scale, WHITE, 0);
@@ -366,10 +371,34 @@ void drawActive() {
     float y = 0.16f; for (size_t i = 0; i < on.size() && i < 16; ++i) { const std::string t = lang::shorten(lang::tr(on[i]), 34); const float w = getTextWidth(t.c_str(), 0.017f) + 0.014f;
         drawRect(0.988f - w, y, w, 0.025f, 0x0B0B10C8); drawRect(0.988f, y, 0.002f, 0.025f, accent()); drawText(t.c_str(), 0.982f, y + 0.0035f, 0.017f, INK, 2); y += 0.027f; }
 }
+// Manette : LB + croix bas ouvre ou ferme ; croix pour se deplacer, A valider, B retour, X favori.
+void padTick() {
+    static WORD was = 0; static ULONGLONG again = 0;
+    VhPad p{}; if (!gameInFront() || !getPadState(&p)) { was = 0; padGrab = padFling = false; return; }
+    const WORD b = p.buttons; const ULONGLONG now = GetTickCount64();
+    const bool lb = b & 0x0100;
+    padGrab = lb && (b & 0x4000); padFling = lb && (b & 0x8000);
+    if (lb) holdGamePad(self, "Obsidian-combo", 0xC002);
+    auto push = [](DWORD k) { std::lock_guard<std::mutex> g(keyLock); keys.push_back(k); };
+    const WORD fresh = b & ~was; was = b;
+    if (lb) { if (fresh & 0x0002) push(menuKey); return; }
+    if (!opened) return;
+    WORD go = fresh;
+    if (fresh & 0x000F) again = now + 350; else if ((b & 0x000F) && now >= again) { go |= b & 0x000F; again = now + 90; }
+    const bool asking = typedDone || binding || cmdOpen;
+    if (go & 0x0001) push(VK_UP);
+    if (go & 0x0002) push(VK_DOWN);
+    if (go & 0x0004) push(VK_LEFT);
+    if (go & 0x0008) push(VK_RIGHT);
+    if (go & 0x1000) push(VK_RETURN);
+    if (go & 0x2000) push(asking ? VK_ESCAPE : VK_BACK);
+    if (go & 0x4000) push(VK_F7);
+}
 void frame() {
+    padTick();
     for (;;) { DWORD k; { std::lock_guard<std::mutex> g(keyLock); if (keys.empty()) break; k = keys.front(); keys.pop_front(); } key(k); }
     if (messageFrames > 0) { --messageFrames; drawText(lang::tr(message).c_str(), 0.5f, 0.9f, 0.025f, 0xFFFFFFFF, 1); }
-    speedometer(); weaponTick(); playerTick(); worldTick(); carTick(); sceneTick(); arTick(accent()); extraTick(accent()); prewarm(); stateTick();
+    speedometer(); weaponTick(); playerTick(); worldTick(); carTick(); sceneTick(); arTick(accent()); extraTick(accent()); sandboxTick(); statTick(); prewarm(); stateTick();
     hackTick(opened || cmdOpen, accent());
     if (hackReady) for (int k : {VK_PRIOR, VK_NEXT, VK_END}) blockGameKey(k);
     hotkeyTick(typedDone || cmdOpen || binding || snake.on);

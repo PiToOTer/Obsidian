@@ -1,0 +1,806 @@
+0|Oyuncu, devamı
+1|Emniyet kemeri (düşme)
+2|Öldüğüm yerde doğ
+3|Duvarlardan geç (uçarken)
+4|Işık izi
+5|Kıyafetimi sakla
+6|Kıyafetimi geri giy
+7|Tam koruma ekibi (7)
+8|Uzak korumaları ışınla
+9|Öl
+10|Nişan yardımı
+11|Nişan: menzil
+12|Nişan: yumuşaklık
+13|Nişan: ekran alanı
+14|Nişan: duvar arkasını yok say
+15|Nişan: araçlar da
+16|Silah hasarı
+17|Gelişmiş sürüş
+18|Otopilot
+19|Sinyaller, camlar ve koltuklar
+20|Süper el freni (Boşluk)
+21|Su üstünde sür
+22|Havada süzül
+23|Drift modu (Shift)
+24|Diğer araçların içinden geç
+25|Daha sert çarp
+26|Hız sınırlayıcı (0 = yok)
+27|Ek motor gücü
+28|Araç yerçekimi
+29|Görünmez araba
+30|İnerken motoru açık bırak
+31|Anında dur
+32|Yukarı fırlat
+33|İşarete sür
+34|Etrafta dolaş
+35|Otopilotu durdur
+36|Otopilot hızı
+37|Sürüş tarzı
+38|Tuşa basınca devral
+39|Sol sinyal
+40|Sağ sinyal
+41|Otomatik sinyaller
+42|Dururken fren lambaları
+43|Sireni sustur
+44|Camları aç
+45|Camları kapat
+46|Koltuk değiştir
+47|En yakın araca bin
+48|Arabamı sil
+49|Arabamı yok et
+50|Atmosfer ve rüzgar
+51|Cezalar ve temizlik
+52|Rüzgar (-1 = oyun)
+53|Rüzgar yönü
+54|Etrafımda ışık
+55|Işık: menzil
+56|Işık: şiddet
+57|Trafik rengi
+58|Biri yaklaşırsa
+59|Mesafe
+60|Herkes kaçsın
+61|Yakın nesneleri sil
+62|Cesetleri sil
+63|Arabama işaret koy
+64|Son ölümüme işaret koy
+65|İşareti kaldır
+66|İşaret kondu
+67|İşareti 1. konum olarak kaydet
+68|Gökyüzünde yüksekte
+69|Ekran bilgileri
+70|Radyo, fotoğraf ve Snake
+71|Ekran görüntüsü al
+72|Radyo: sonraki şarkı
+73|Snake oyna
+74|Bilgi: yükseklik
+75|Bilgi: yön
+76|Bilgi: can
+77|Bilgi: yakın araçlar
+78|Bilgi: yakın nesneler
+79|Bilgi: gerçek saat
+80|Bilgi: işarete mesafe
+81|İşarete gidiliyor
+82|Etrafta dolaşılıyor
+83|Otopilot durduruldu
+84|Otopilot zaten kapalı
+85|Boş koltuk yok
+86|Yakında araç yok
+87|Cesetler silindi
+88|Nesneler silindi
+89|Önce Ölümsüzlüğü kapat
+90|Yerçekimi bu sürümde yok
+91|Daha yeni ViceHook gerekli
+92|Görüntü Obsidian_photos içine kaydedildi
+93|Görüntü alınamadı
+94|Oyun bitti! Enter: tekrar   Geri: çık
+95|Oklar: yön   Geri: çık
+96|Rekor
+97|Nesneler
+98|Yükseklik
+99|dikkatli
+100|aceleci
+101|kuralsız
+102|it
+103|kırmızı
+104|sarı
+105|yeşil
+106|mavi
+107|pembe
+108|beyaz
+109|siyah
+110|gökkuşağı
+111|Kıyafet çıkışa kadar saklandı
+112|Kıyafet geri giyildi
+113|Saklanan kıyafet yok
+114|Bu sürümde yok
+115|Favoriler
+116|Ayarlar
+117|Araç seçenekleri
+118|Yok edilemez araba
+119|Kurşun geçirmez lastik
+120|Hep temiz
+121|Turbo (X tuşu)
+122|Turbo gücü
+123|Araba zıplaması (C tuşu)
+124|Uçan araba
+125|Tekerlek üstüne çevir
+126|Uzaktan kumandalı araba
+127|Bana getir
+128|Araba teslim edildi
+129|Bin
+130|Kilitle
+131|Kilidi aç
+132|Araba kilitlendi
+133|Araba kilidi açıldı
+134|Kapıları aç
+135|Kapıları kapat
+136|Motoru çalıştır
+137|Motoru durdur
+138|Uzaktan tamir et
+139|Patlat
+140|Önce bir araba sür
+141|Tamir et
+142|İleri fırlat
+143|Lastikleri patlat
+144|İyileştir
+145|Koruma olarak al
+146|Bana getir
+147|Yaya
+148|Nesne
+149|Page Up/Down: seç   End: uygula
+150|Etkileşim (nişan al)
+151|Dünya editörü
+152|3B işaretçiler
+153|Gelişmiş ESP
+154|Nesne yerleştir
+155|Seçili nesne
+156|Taşıma adımı
+157|Döndürme adımı
+158|Taşı: doğu / batı
+159|Taşı: kuzey / güney
+160|Taşı: yukarı / aşağı
+161|Eğ: ön / arka
+162|Eğ: sol / sağ
+163|Döndür
+164|Sabit nesne
+165|Çoğalt
+166|Önüme getir
+167|Bu nesneyi sil
+168|Sahneyi kaydet
+169|Sahneyi yükle
+170|Sahneyi boşalt
+171|Sahne boşaltıldı
+172|Sahne kaydedildi
+173|Sahne yüklendi
+174|Sahne yükleniyor...
+175|Kayıtlı sahne yok
+176|Kaydedilecek nesne yok
+177|Sahne dolu (150 nesne)
+178|Nesne yerleştirildi
+179|Konumlarımda işaretçiler
+180|İşarette işaretçi
+181|Arabamda işaretçi
+182|Son ölümümde işaretçi
+183|İşaret
+184|Arabam
+185|Son ölüm
+186|Yaya iskeletleri
+187|Araç çerçeveleri
+188|Tema
+189|Mor
+190|Zümrüt
+191|Camgöbeği
+192|Kehribar
+193|Gül
+194|Mavi
+195|Gümüş
+196|Açık seçenekleri göster
+197|Seçeneklerimi hatırla
+198|Seçenekler geri yüklendi
+199|Konum ve boyut
+200|Favorilere eklendi
+201|Favorilerden çıkarıldı
+202|Favori
+203|Favori yok: bir satırda F7'ye bas
+204|Bu satır favori olamaz
+205|Burada kısayol olmaz
+206|Kısayol kaldırıldı
+207|Tuş menüde kullanılıyor
+208|Tuş ayarlandı
+209|İptal edildi
+210|Şu an kullanılamıyor
+211|Sol / sağ kullan
+212|Komut bulunamadı
+213|Komut, araba, silah veya yer yaz
+214|Git
+215|Enter: aç veya kapat
+216|Sol / sağ: değiştir
+217|Enter: gir
+218|Enter: çalıştır
+219|F7 favori
+220|F8 kısayol
+221|komutlar
+222|Bir tuşa bas (Esc: iptal)
+223|Kişi, araba, nesneye nişan al: Page Up/Down seçer, End uygular
+224|Nesne yerleştir, taşı, kaydet
+225|Kamerayla yönlendir: WASD, Boşluk, Ctrl, Shift
+226|Son arabanda çalışır, uzakta bile
+227|Seçenekler yüklemeden 15 sn sonra döner
+228|Açık olanların listesi, sağ üstte
+229|Araç
+230|Silah
+231|Oyuncu
+232|Dünya
+233|Oyun
+234|Hız göstergesi
+235|HUD konumu
+236|Dil
+237|EVET
+238|hayır
+239|AKTİF
+240|AÇIK
+241|kapalı
+242|yok
+243|(boş)
+244|konum
+245|sol / sağ: sayfa
+246|Enter: tut   Geri: iptal
+247|Para eklendi
+248|Oyun reddetti (ViceHook.log'a bak)
+249|Bilinmeyen silah
+250|Portal silahı: önce mavi, sonra turuncu
+251|Portal silahı kaldırıldı
+252|Portal silahı
+253|Bir arabaya bin
+254|Asla aranma
+255|Para reddedildi (ViceHook.log'a bak)
+256|+ 5000 $ nakit
+257|Pano meşgul
+258|Dosya yazılamıyor
+259|Saldır
+260|Bulunamadı
+261|Silah alındı
+262|Başka renk
+263|Parça yok (ViceHook.log'a bak)
+264|Atölye hazır
+265|Parçalar okunuyor...
+266|Çanta oluşturulamadı (ViceHook.log'a bak)
+267|Dipsiz şarjör
+268|Güdümlü mermiler
+269|Hedefe otomatik ateş
+270|Süper yumruklar
+271|Mermiyi boşalt
+272|Azami mermi
+273|Kaydetmek için arabaya bin
+274|Araba
+275|Arabalarım'a kaydedildi
+276|Kaplama
+277|Oluşturulamadı (ViceHook.log'a bak)
+278|Bir silah çek
+279|Önce silahlarını çek
+280|Silahlar kaydedildi
+281|Silahlar geri yüklendi
+282|Mermi dolduruldu
+283|Mermi boşaltıldı
+284|Işınlanma
+285|Saat ve hava
+286|Trafik ve temizlik
+287|Yayalar
+288|ESP (vurgulama)
+289|Nesne oluştur
+290|Karakter oluştur
+291|Saat
+292|Zamanı dondur
+293|Gerçek PC saati
+294|Hızlı saat
+295|Hava
+296|Orijinal hava
+297|Oyun havası
+298|Yağmur
+299|Tek şimşek
+300|Sürekli şimşek
+301|Yerçekimi
+302|Su seviyesi
+303|Dalga gücü (-1 = oyun)
+304|Uzak ışıkları kapat
+305|Trafik yok
+306|Yaya yok
+307|Tren yok
+308|Bölgeyi temizle
+309|Bölge temizlendi
+310|Yakın araçları sil
+311|Yakın yayaları sil
+312|Oluşturduğum nesneleri sil
+313|Oluşturduğum karakterleri sil
+314|Dondur
+315|Çöz
+316|Eller yukarı
+317|Birbirleriyle dövüştür
+318|Bana gelsinler
+319|Havaya fırlat
+320|Ateşe ver
+321|Patlat
+322|Sil
+323|Saldırıya uğrarsam
+324|Yaya çerçeveleri
+325|Yayalara çizgiler
+326|Yayalara mesafe
+327|Menzil
+328|İşaretime
+329|İşarete otomatik git
+330|Son ışınlanmayı geri al
+331|Harita konumları
+332|Görevler
+333|Konumlarım
+334|Konumumu kopyala
+335|Konum kopyalandı
+336|Yapıştır: kopyalanan konuma git
+337|Buraya kaydet
+338|Konuma git
+339|Son nesneyi sil
+340|Tüm nesnelerimi sil
+341|Karakterlerimi sil
+342|Oyun kamerayı reddetti
+343|Serbest kamera: WASD, Boşluk, Ctrl, Shift
+344|Kayıtlı teçhizat yok
+345|Önizleme: Tut veya Geri
+346|Kaplama / folyo
+347|Çıkartmalar
+348|Kaput
+349|Bagaj
+350|Ön tampon
+351|Arka tampon
+352|Yan etekler
+353|Rüzgarlık
+354|Çamurluklar
+355|Tavan
+356|Egzoz
+357|Jantlar
+358|Farlar
+359|Alınacak kimse yok
+360|Ekip dolu (7)
+361|Muhafızlar
+362|Muhafızlar gönderildi
+363|Karakter reddedildi (ViceHook.log'a bak)
+364|Nesne reddedildi (ViceHook.log'a bak)
+365|Nesne oluşturuldu
+366|Karakter oluşturuldu
+367|yaya
+368|Silindi
+369|Patlatıldı
+370|Ateşe verildi
+371|Gönderildi
+372|Yolda
+373|Çözüldü
+374|Donduruldu
+375|Animasyon bulunamadı
+376|Yakındaki yayalar
+377|Harita açıldı
+378|Kavga
+379|Araçlar silindi
+380|Yakında kimse yok
+381|Tabanca
+382|Can
+383|Hareket
+384|Görünüm
+385|Polis ve yayalar
+386|Animasyonlar
+387|Korumalar
+388|Ölümsüzlük
+389|Yarı ölümsüz (sürekli iyileşme)
+390|Beni iyileştir
+391|Azami can (0 = oyun)
+392|Yenilenme
+393|Su altında nefes al
+394|Öldüğüm yere dön
+395|Kayıtlı ölüm yok
+396|Uç (WASD, Boşluk, Ctrl)
+397|Uçuş hızı
+398|Süper uçuş (çok hızlı)
+399|Süper zıplama
+400|Zıplama gücü
+401|Yumuşak iniş
+402|Hızlı koş
+403|Süper koşu
+404|Süper koşu hızı
+405|Hızlı yüzme
+406|Sonsuz dayanıklılık
+407|Hiç düşme (ragdoll)
+408|Sarhoş modu
+409|Paraşüt al
+410|5 m ilerle (duvarlardan)
+411|100 m yukarı çık
+412|Görünmez
+413|Kan yok
+414|Hep ıslak
+415|Beni kurut ve temizle
+416|Aranma seviyesi
+417|Bu seviyeyi kilitle
+418|Polis beni yok saysın
+419|Herkes beni yok saysın
+420|Animasyonu durdur
+421|Döngülü animasyonlar
+422|Sahneler (otur, uzan...)
+423|Danslar
+424|Tüm animasyonlar
+425|Koruma oluştur
+426|En yakın yayayı al
+427|Yeni korumaların silahı
+428|Beni takip edin
+429|Burada kalın
+430|Hedefime saldırın
+431|Ölümsüz korumalar
+432|Onları bana getir
+433|Korumalarımı gönder
+434|Oluştur
+435|Özelleştirme
+436|Tamir et ve yıka
+437|Araba tamir edildi ve yıkandı
+438|Yol tutuş
+439|Arabalarım
+440|Silah al
+441|Silah dükkanı
+442|Eğlence
+443|Silah modları
+444|Atış seçenekleri
+445|Mevcut silahlarımı kaydet
+446|Kayıtlı silahlarımı yükle
+447|Azami mermi (tüm silahlar)
+448|Hepsini al (ateşli silahlar)
+449|Dağılma
+450|Azami geri tepme
+451|Geri tepme süresi
+452|Toparlanma
+453|Mermi doldur
+454|Sadece şarjör (yedek yok)
+455|yok
+456|Tam isabet, geri tepme yok
+457|Orijinal ayarlar
+458|Kamera
+459|Ekran ve filtreler
+460|Diğer
+461|Serbest kamera
+462|Serbest kamera hızı
+463|Beni kameraya ışınla
+464|Birinci şahsa zorla
+465|Kamera sarsıntısı yok
+466|Bekleme kamerası yok
+467|Sinema kamerası yok
+468|Gece görüşü
+469|Termal görüş
+470|Görüntü filtreleri
+471|Filtreyi kaldır
+472|Saati göster
+473|Hızı göster
+474|Kare/sn göster
+475|Konumumu göster
+476|Yaya sayısını göster
+477|Oyun hızı
+478|Nişan alırken ağır çekim
+479|Ağır çekim atlayışı yok
+480|Tüm haritayı aç
+481|Ekle
+482|Patlayıcı mermiler
+483|Yakıcı mermiler
+484|Araba topu
+485|Tek atışta ölüm
+486|Sonsuz mermi
+487|Dev patlama
+488|Lazer nişangah
+489|Para fırlatıcı (çanta başı 5000 $)
+490|Hava saldırısı
+491|Saçılan patlayıcı atış
+492|Yerçekimi silahı (nişan / ateş)
+493|Hepsini kapat
+494|Patlama türü
+495|süper arabalar
+496|spor arabalar
+497|kas arabaları
+498|sedanlar
+499|SUV'lar
+500|ticari
+501|hizmet
+502|motosikletler
+503|bisikletler
+504|Acil, hizmet, askeri
+505|Top
+506|Top hızı
+507|normal
+508|sil
+509|it
+510|dondur
+511|ışınla
+512|havaya fırlat
+513|ateşe ver
+514|tamir et
+515|çek
+516|yerçekimsiz
+517|yeniden boya
+518|görünmez
+519|araç oluştur
+520|Özel silah
+521|İsme göre ara
+522|Plaka
+523|Rastgele: dene
+524|Bu önizlemeyi tut
+525|Bu önizlemeyi iptal et
+526|Özel renk (RGB), boya 1
+527|Kaplama ve çıkartmaları kaldır
+528|Tüm değişiklikleri geri al
+529|>> ARABAMI KAYDET <<
+530|Parça yok / standart
+531|Hız göstergesi
+532|Sol / sağ
+533|Yukarı / aşağı
+534|Menü boyutu
+535|Orijinal konum
+536|Azami hız (m/s)
+537|Yol tutuşu
+538|Frenleme
+539|Kütle (kg)
+540|Orijinal yol tutuşa dön
+541|Önizleme yok
+542|Turuncu portal yerleştirildi
+543|Mavi portal yerleştirildi
+544|Duvara veya yere nişan al
+545|Hedef işaretli: kişi veya araca nişan al
+546|Gönderildi!
+547|Vardı
+548|Zemin bulunamadı: başa dönüldü
+549|Yükleniyor...
+550|Görüntü yok
+551|Etkisiz: parça listeden çıkarıldı
+552|Tam kitler
+553|Kaporta
+554|Performans
+555|Tekerlekler
+556|İç mekan
+557|Boya
+558|Ana renk
+559|İkinci renk
+560|Sedef renk
+561|Dördüncü renk
+562|Beşinci renk
+563|Fabrika boyası
+564|Ana karışım
+565|İkinci karışım
+566|Sedef karışım
+567|Dördüncü karışım
+568|Beşinci karışım
+569|Boya türü
+570|Kaplama, 2. katman
+571|Çıkartma
+572|Çıkartma paketi
+573|Armalar
+574|Arma çıkartmaları
+575|Süs plakaları
+576|Plaka stili
+577|Plaka yazısı
+578|Güneşlik şeridi
+579|Ön cam çıkartmaları
+580|Yan cam çıkartmaları
+581|Arka cam çıkartmaları
+582|Rüzgarlık çıkartmaları
+583|Far çıkartmaları
+584|Kaliper çıkartmaları
+585|Direksiyon çıkartmaları
+586|Ön camlar (yan)
+587|Arka camlar
+588|Ön cam
+589|Arka cam
+590|Fabrika camları
+591|Camlar
+592|Far filmi
+593|Stop lambaları
+594|Tavan lambaları
+595|Işık çubuğu
+596|Sirenler
+597|Siren sesi
+598|Kir
+599|Aşınma
+600|Ön koruma demiri
+601|Kapılar
+602|Süslemeler
+603|Stil
+604|Antenler
+605|Aerodinamik
+606|Hava girişleri
+607|Dış aksesuarlar
+608|Şnorkel
+609|Kasa
+610|Fabrika kasası
+611|Yük
+612|Çekme
+613|Kaldırım sensörleri
+614|Bayrak
+615|Motor
+616|Motor ayarı
+617|Frenler
+618|Fren seti
+619|Fren diskleri
+620|Şanzıman
+621|Aktarma
+622|Süspansiyon
+623|Fabrika süspansiyonu
+624|Ön yükseklik
+625|Arka yükseklik
+626|Nitro / turbo
+627|Zırh
+628|Kurşun geçirmez lastik
+629|Lastik tutuşu
+630|Ağırlık
+631|Yarış hazırlığı
+632|Hazırlık seviyesi
+633|Hava filtresi
+634|Eksantrik milleri
+635|Silindir kapağı
+636|Pistonlar
+637|Supaplar
+638|Ateşleme
+639|Besleme
+640|Emme manifoldu
+641|Egzoz manifoldu
+642|Performans egzozu
+643|Yakıt sistemi
+644|Soğutma
+645|Şasi
+646|Direksiyon
+647|Egzoz alevi
+648|Fabrika jantları
+649|Jant ışıkları
+650|Jant rengi
+651|Jant kaplaması
+652|Jant boyası
+653|Jant logosu
+654|Göbek kapakları
+655|Jant boyutu
+656|Ön jant boyutu
+657|Arka jant boyutu
+658|Ofset
+659|Ön ofset
+660|Arka ofset
+661|Tekerlek boyutu
+662|Ön tekerlek boyutu
+663|Arka tekerlek boyutu
+664|Tekerlek genişliği
+665|Ön genişlik
+666|Arka genişlik
+667|Spacer
+668|Ön spacer
+669|Arka spacer
+670|İz genişliği
+671|Ön iz
+672|Arka iz
+673|Kamber
+674|Ön kamber
+675|Arka kamber
+676|Lastikler
+677|Arka lastikler
+678|Lastik yanakları
+679|Lastik yazıları
+680|Lastik dişi
+681|Fren kaliperleri
+682|Ön kaliper açısı
+683|Arka kaliper açısı
+684|Düzen
+685|İç renk
+686|İç aksesuarlar
+687|İç sirenler
+688|Koltuklar
+689|Direksiyon simidi
+690|Hoparlörler
+691|Motor bölmesi
+692|Motor bölmesi rengi
+693|hiçbiri
+694|patlat
+695|normal
+696|düşük
+697|ay
+698|çok düşük
+699|Roket geri tepmesi
+700|Yer değiştir
+701|Hedefi bana getir
+702|Arabayı devir
+703|Zorla U dönüşü
+704|Hedefi hızlandır
+705|Lastik patlatıcı
+706|Motor öldürücü (EMP)
+707|Cam kırıcı
+708|Kapı sökücü
+709|Araba hırsızlığı
+710|İyileştiren mermiler
+711|Yıldırım
+712|Havai fişek
+713|Araba yağmuru
+714|Araba kopyalayıcı
+715|Ateş duvarı
+716|Portal (işaretle, gönder)
+717|Tabancalar
+718|Toplu tabancalar
+719|Hafif makineliler
+720|Pompalı tüfekler
+721|Saldırı tüfekleri
+722|Taktik tüfekler
+723|Keskin nişancı tüfekleri
+724|Makineli tüfekler
+725|Fırlatıcılar
+726|Atılabilirler
+727|Özel
+728|Yakın dövüş
+729|Aletler
+730|Geri alınacak bir şey yok
+731|Önce haritaya işaret koy
+732|Kaplama ve çıkartmalar kaldırıldı
+733|Silahlar alındı
+734|Uygulandı
+735|Orijinal silah ayarları
+736|Efektler kapalı
+737|İsim
+738|Önizleme tutuldu
+739|Parça takıldı
+740|EVET yaz
+741|Oyun silahı reddetti (veya zaten sende)
+742|Önce silahı çek
+743|Önce birine nişan al (sağ tık)
+744|Kopyalandı
+745|İyileştirildi
+746|Paraşüt verildi
+747|Temiz
+748|Geri tepme ve dağılma yok (tümü)
+749|Seri atış (nişan + ateş)
+750|Kopyalanmış konum yok
+751|Konum kaydedildi
+752|Boş konum
+753|Nesne yok
+754|Serbest kamerayı aç
+755|Bu sürümde mümkün değil
+756|Harita açılıyor...
+757|Işınlanılıyor...
+758|Radyo
+759|Süper arabalar
+760|Spor arabalar
+761|Kas arabaları
+762|Kupeler ve sedanlar
+763|SUV ve pikaplar
+764|Van ve ticari
+765|Motosikletler
+766|Bisikletler
+767|Sporlar
+768|fps
+769|Hız göstergesi boyutu
+770|Saydamlık
+771|Profiller
+772|Profil oluştur
+773|Profil adı
+774|Yeni ad
+775|Bu profili yükle
+776|Mevcut seçenekleri kaydet
+777|Yeniden adlandır
+778|Bu profili sil
+779|Profil kaydedildi
+780|Profil yüklendi
+781|Profil yeniden adlandırıldı
+782|Profil silindi
+783|Boş ad
+784|Bu ad zaten var
+785|Kum havuzu
+786|Kasırga
+787|Kara delik
+788|Göktaşı yağmuru
+789|Deprem
+790|Zombiler (yayalar saldırır)
+791|Telekinezi (T: tut, Y: fırlat)
+792|Süper yumruk
+793|Kaos modu
+794|Her şeyi durdur
+795|Kum havuzu durduruldu
+796|Önünde tutulacak bir şey yok
+797|Karakter istatistikleri
+798|Yürüme hızı
+799|Yüzme hızı
+800|Karakterin azami canı (0 = oyun)
+801|Hasar direnci
+802|Yumruk gücü
+803|Dayanıklılık hep dolu
+804|Odak hep dolu
+805|Orijinal istatistikler

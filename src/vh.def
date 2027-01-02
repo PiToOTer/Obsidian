@@ -12,6 +12,7 @@ drawRect
 drawText
 getVehicleParts
 holdGamePad
+getPadState
 nativeCall
 nativeInit
 nativePush64

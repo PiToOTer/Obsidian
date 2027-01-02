@@ -1,0 +1,806 @@
+0|Speler, meer
+1|Gordel (niet eraf vallen)
+2|Herleven waar ik stierf
+3|Door muren (tijdens vliegen)
+4|Lichtspoor
+5|Outfit bewaren
+6|Outfit terugzetten
+7|Volledig bewakersteam (7)
+8|Verre bewakers teleporteren
+9|Sterven
+10|Richthulp (bij richten)
+11|Richten: bereik
+12|Richten: soepelheid
+13|Richten: schermgebied
+14|Richten: negeer achter muren
+15|Richten: ook voertuigen
+16|Wapenschade
+17|Geavanceerd rijden
+18|Automatische piloot
+19|Knipperlichten, ramen en stoelen
+20|Superhandrem (Spatie)
+21|Over water rijden
+22|Zweven in de lucht
+23|Driftmodus (Shift)
+24|Door andere voertuigen
+25|Harder rammen
+26|Snelheidsbegrenzer (0 = geen)
+27|Extra motorvermogen
+28|Voertuigzwaartekracht
+29|Onzichtbare auto
+30|Motor aan laten bij uitstappen
+31|Direct stoppen
+32|Omhoog lanceren
+33|Naar de markering rijden
+34|Rondrijden
+35|Automatische piloot stoppen
+36|Snelheid piloot
+37|Rijstijl
+38|Overnemen met een toets
+39|Knipperlicht links
+40|Knipperlicht rechts
+41|Automatische knipperlichten
+42|Remlichten bij stilstand
+43|Sirene dempen
+44|Ramen openen
+45|Ramen sluiten
+46|Van stoel wisselen
+47|In dichtstbijzijnde voertuig
+48|Mijn auto verwijderen
+49|Mijn auto vernielen
+50|Sfeer en wind
+51|Straffen en opruimen
+52|Wind (-1 = spel)
+53|Windrichting
+54|Licht om mij heen
+55|Licht: bereik
+56|Licht: sterkte
+57|Kleur van het verkeer
+58|Als iemand dichtbij komt
+59|Afstand
+60|Iedereen vlucht
+61|Objecten dichtbij verwijderen
+62|Lichamen verwijderen
+63|Markering op mijn auto
+64|Markering op laatste dood
+65|Markering wissen
+66|Markering gezet
+67|Markering opslaan als positie 1
+68|Hoog in de lucht
+69|Info op het scherm
+70|Radio, foto en Snake
+71|Schermafbeelding maken
+72|Radio: volgend nummer
+73|Snake spelen
+74|Info: hoogte
+75|Info: richting
+76|Info: gezondheid
+77|Info: voertuigen dichtbij
+78|Info: objecten dichtbij
+79|Info: echte tijd
+80|Info: afstand tot markering
+81|Onderweg naar de markering
+82|Rijdt rond
+83|Automatische piloot gestopt
+84|Piloot staat al uit
+85|Geen vrije stoel
+86|Geen voertuig dichtbij
+87|Lichamen verwijderd
+88|Objecten verwijderd
+89|Zet eerst Onkwetsbaar uit
+90|Zwaartekracht niet beschikbaar in deze versie
+91|Nieuwere ViceHook nodig
+92|Afbeelding in Obsidian_photos
+93|Schermafbeelding mislukt
+94|Game over! Enter: opnieuw   Terug: stop
+95|Pijlen: sturen   Terug: stop
+96|Record
+97|Objecten
+98|Hoogte
+99|voorzichtig
+100|gehaast
+101|zonder regels
+102|wegduwen
+103|rood
+104|geel
+105|groen
+106|blauw
+107|roze
+108|wit
+109|zwart
+110|regenboog
+111|Outfit bewaard tot afsluiten
+112|Outfit hersteld
+113|Geen outfit bewaard
+114|Niet beschikbaar in deze versie
+115|Favorieten
+116|Instellingen
+117|Voertuigopties
+118|Onkwetsbare auto
+119|Kogelvrije banden
+120|Altijd schoon
+121|Boost (toets X)
+122|Boostkracht
+123|Autosprong (toets C)
+124|Vliegende auto
+125|Weer op de wielen
+126|Bestuurbare auto
+127|Naar mij brengen
+128|Auto afgeleverd
+129|Instappen
+130|Vergrendelen
+131|Ontgrendelen
+132|Auto vergrendeld
+133|Auto ontgrendeld
+134|Deuren openen
+135|Deuren sluiten
+136|Motor starten
+137|Motor uitzetten
+138|Op afstand repareren
+139|Opblazen
+140|Rijd eerst een auto
+141|Repareren
+142|Vooruit lanceren
+143|Banden lek schieten
+144|Genezen
+145|Als bewaker werven
+146|Naar mij halen
+147|Voetganger
+148|Object
+149|Page Up/Down: kiezen   End: uitvoeren
+150|Interactie (richt om te doen)
+151|Wereldeditor
+152|3D-bakens
+153|Geavanceerde ESP
+154|Object plaatsen
+155|Gekozen object
+156|Verplaatsstap
+157|Draaistap
+158|Verplaats: oost / west
+159|Verplaats: noord / zuid
+160|Verplaats: omhoog / omlaag
+161|Kantel: voor / achter
+162|Kantel: links / rechts
+163|Draaien
+164|Vast object
+165|Dupliceren
+166|Voor mij halen
+167|Dit object verwijderen
+168|Scène opslaan
+169|Scène laden
+170|Scène leegmaken
+171|Scène leeggemaakt
+172|Scène opgeslagen
+173|Scène geladen
+174|Scène wordt geladen...
+175|Geen opgeslagen scène
+176|Geen object om op te slaan
+177|Scène vol (150 objecten)
+178|Object geplaatst
+179|Bakens op mijn posities
+180|Baken op de markering
+181|Baken op mijn auto
+182|Baken op laatste dood
+183|Markering
+184|Mijn auto
+185|Laatste dood
+186|Skeletten van voetgangers
+187|Kaders om voertuigen
+188|Thema
+189|Paars
+190|Smaragd
+191|Cyaan
+192|Amber
+193|Rosé
+194|Blauw
+195|Zilver
+196|Actieve opties tonen
+197|Mijn opties onthouden
+198|Opties hersteld
+199|Positie en grootte
+200|Aan favorieten toegevoegd
+201|Uit favorieten verwijderd
+202|Favoriet
+203|Geen favorieten: druk F7 op een regel
+204|Deze regel kan geen favoriet zijn
+205|Hier is geen sneltoets mogelijk
+206|Sneltoets verwijderd
+207|Toets al in gebruik door menu
+208|Toets ingesteld
+209|Geannuleerd
+210|Nu niet beschikbaar
+211|Gebruik links / rechts
+212|Opdracht niet gevonden
+213|Typ een opdracht, auto, wapen of plek
+214|Ga
+215|Enter: aan of uit
+216|Links / rechts: wijzigen
+217|Enter: openen
+218|Enter: uitvoeren
+219|F7 favoriet
+220|F8 sneltoets
+221|opdrachten
+222|Druk op een toets (Esc: annuleren)
+223|Richt op iemand, auto of object: Page Up/Down kiest, End voert uit
+224|Objecten plaatsen, verplaatsen, opslaan
+225|Stuur met de camera: WASD, Spatie, Ctrl, Shift
+226|Werkt op je laatste auto, ook ver weg
+227|Opties komen 15 s na het laden terug
+228|Lijst van wat aan staat, rechtsboven
+229|Voertuig
+230|Wapen
+231|Speler
+232|Wereld
+233|Spel
+234|Snelheidsmeter
+235|HUD-positie
+236|Taal
+237|JA
+238|nee
+239|ACTIEF
+240|AAN
+241|uit
+242|geen
+243|(leeg)
+244|positie
+245|links / rechts: pagina
+246|Enter: houden   Terug: annuleren
+247|Geld toegevoegd
+248|Het spel weigerde (zie ViceHook.log)
+249|Onbekend wapen
+250|Portaalpistool: eerst blauw, dan oranje
+251|Portaalpistool weggehaald
+252|Portaalpistool
+253|Stap in een auto
+254|Nooit gezocht
+255|Geld geweigerd (zie ViceHook.log)
+256|+ $5000 contant
+257|Klembord bezet
+258|Kan bestand niet schrijven
+259|Aanvallen
+260|Niet gevonden
+261|Wapen ontvangen
+262|Andere kleur
+263|Geen onderdelen (zie ViceHook.log)
+264|Werkplaats klaar
+265|Onderdelen lezen...
+266|Kan tas niet maken (zie ViceHook.log)
+267|Eindeloos magazijn
+268|Doelzoekende kogels
+269|Automatisch vuren op doel
+270|Superklappen
+271|Munitie legen
+272|Maximale munitie
+273|Stap in om hem op te slaan
+274|Auto
+275|Opgeslagen in Mijn auto's
+276|Bestickering
+277|Kan niet maken (zie ViceHook.log)
+278|Pak een wapen
+279|Pak eerst je wapens
+280|Wapens opgeslagen
+281|Wapens hersteld
+282|Munitie bijgevuld
+283|Munitie geleegd
+284|Teleporteren
+285|Tijd en weer
+286|Verkeer en opruimen
+287|Voetgangers
+288|ESP (markeren)
+289|Objecten maken
+290|Personages maken
+291|Tijd
+292|Tijd bevriezen
+293|Echte pc-tijd
+294|Snelle klok
+295|Weer
+296|Origineel weer
+297|Spelweer
+298|Regen
+299|Eén blikseminslag
+300|Doorlopende bliksem
+301|Zwaartekracht
+302|Waterniveau
+303|Golfsterkte (-1 = spel)
+304|Verre lichten uit
+305|Geen verkeer
+306|Geen voetgangers
+307|Geen treinen
+308|Gebied opruimen
+309|Gebied opgeruimd
+310|Voertuigen dichtbij verwijderen
+311|Voetgangers dichtbij verwijderen
+312|Mijn objecten verwijderen
+313|Mijn personages verwijderen
+314|Bevriezen
+315|Ontdooien
+316|Handen omhoog
+317|Laat ze met elkaar vechten
+318|Laat ze naar mij komen
+319|De lucht in lanceren
+320|In brand steken
+321|Opblazen
+322|Verwijderen
+323|Als ik word aangevallen
+324|Kaders om voetgangers
+325|Lijnen naar voetgangers
+326|Afstand tot voetgangers
+327|Bereik
+328|Naar mijn markering
+329|Automatisch naar markering
+330|Laatste teleport ongedaan
+331|Plekken op de kaart
+332|Missies
+333|Mijn posities
+334|Mijn positie kopiëren
+335|Positie gekopieerd
+336|Plakken: naar gekopieerde positie
+337|Hier opslaan
+338|Naar positie
+339|Laatste object verwijderen
+340|Al mijn objecten verwijderen
+341|Mijn personages verwijderen
+342|Het spel weigerde de camera
+343|Vrije camera: WASD, Spatie, Ctrl, Shift
+344|Geen opgeslagen uitrusting
+345|Voorbeeld: Houden of Terug
+346|Bestickering / wrap
+347|Stickers
+348|Motorkap
+349|Kofferbak
+350|Voorbumper
+351|Achterbumper
+352|Zijskirts
+353|Spoiler
+354|Spatborden
+355|Dak
+356|Uitlaat
+357|Velgen
+358|Koplampen
+359|Niemand om te werven
+360|Team vol (7)
+361|Bewakers
+362|Bewakers weggestuurd
+363|Personage geweigerd (zie ViceHook.log)
+364|Object geweigerd (zie ViceHook.log)
+365|Object gemaakt
+366|Personage gemaakt
+367|voetganger(s)
+368|Verwijderd
+369|Opgeblazen
+370|In brand
+371|Gestuurd
+372|Onderweg
+373|Ontdooid
+374|Bevroren
+375|Animatie niet gevonden
+376|Voetgangers dichtbij
+377|Kaart onthuld
+378|Gevecht
+379|Voertuigen verwijderd
+380|Niemand dichtbij
+381|Pistool
+382|Gezondheid
+383|Beweging
+384|Uiterlijk
+385|Politie en voetgangers
+386|Animaties
+387|Lijfwachten
+388|Onkwetsbaar
+389|Half onkwetsbaar (steeds genezen)
+390|Genees mij
+391|Maximale gezondheid (0 = spel)
+392|Herstel
+393|Onder water ademen
+394|Terug naar waar ik stierf
+395|Geen dood geregistreerd
+396|Vliegen (WASD, Spatie, Ctrl)
+397|Vliegsnelheid
+398|Supervlucht (heel snel)
+399|Supersprong
+400|Sprongkracht
+401|Zachte landing
+402|Snel rennen
+403|Supersprint
+404|Snelheid supersprint
+405|Snel zwemmen
+406|Oneindig uithoudingsvermogen
+407|Nooit vallen (ragdoll)
+408|Dronken modus
+409|Parachute pakken
+410|5 m vooruit (door muren)
+411|100 m omhoog
+412|Onzichtbaar
+413|Geen bloed
+414|Altijd nat
+415|Droog en schoon
+416|Opsporingsniveau
+417|Dit niveau vastzetten
+418|Politie negeert mij
+419|Iedereen negeert mij
+420|Animatie stoppen
+421|Animaties herhalen
+422|Scènes (zitten, liggen...)
+423|Dansen
+424|Alle animaties
+425|Bewaker maken
+426|Dichtstbijzijnde voetganger werven
+427|Wapen van nieuwe bewakers
+428|Volg mij
+429|Blijf hier
+430|Val mijn doel aan
+431|Onkwetsbare bewakers
+432|Naar mij halen
+433|Bewakers wegsturen
+434|Maken
+435|Aanpassen
+436|Repareren en wassen
+437|Auto gerepareerd en gewassen
+438|Rijgedrag
+439|Mijn auto's
+440|Wapen pakken
+441|Wapenwinkel
+442|Plezier
+443|Wapenmods
+444|Schietopties
+445|Huidige wapens opslaan
+446|Opgeslagen wapens herstellen
+447|Maximale munitie (alle)
+448|Alles pakken (vuurwapens)
+449|Spreiding
+450|Maximale terugslag
+451|Duur terugslag
+452|Herstel
+453|Munitie bijvullen
+454|Alleen magazijn (geen reserve)
+455|niet beschikbaar
+456|Perfect nauwkeurig, geen terugslag
+457|Originele instellingen
+458|Camera
+459|Scherm en filters
+460|Overig
+461|Vrije camera
+462|Snelheid vrije camera
+463|Teleporteer mij naar de camera
+464|Eerste persoon forceren
+465|Geen cameratrilling
+466|Geen rustcamera
+467|Geen filmcamera
+468|Nachtzicht
+469|Warmtebeeld
+470|Beeldfilters
+471|Filter verwijderen
+472|Tijd tonen
+473|Snelheid tonen
+474|Beelden/s tonen
+475|Mijn positie tonen
+476|Aantal voetgangers tonen
+477|Spelsnelheid
+478|Slow motion bij richten
+479|Geen slowmotionstunts
+480|Hele kaart onthullen
+481|Toevoegen
+482|Explosieve kogels
+483|Brandkogels
+484|Autokanon
+485|Dood met één schot
+486|Oneindige munitie
+487|Reuzenexplosie
+488|Laservizier
+489|Geldwerper ($5000 per tas)
+490|Luchtaanval
+491|Verspreid explosief schot
+492|Zwaartekrachtpistool (richt / schiet)
+493|Alles uitzetten
+494|Soort explosie
+495|supercars
+496|sportwagens
+497|muscle cars
+498|sedans
+499|SUV's
+500|bedrijfswagens
+501|diensten
+502|motoren
+503|fietsen
+504|Nood, diensten, leger
+505|Kanon
+506|Kanonsnelheid
+507|normaal
+508|verwijderen
+509|duwen
+510|bevriezen
+511|teleporteren
+512|de lucht in
+513|in brand steken
+514|repareren
+515|aantrekken
+516|gewichtloos
+517|overspuiten
+518|onzichtbaar
+519|voertuig maken
+520|Speciaal wapen
+521|Zoeken op naam
+522|Kenteken
+523|Willekeurig: proberen
+524|Dit voorbeeld houden
+525|Dit voorbeeld annuleren
+526|Eigen kleur (RGB), lak 1
+527|Bestickering en stickers wissen
+528|Alle wijzigingen ongedaan
+529|>> MIJN AUTO OPSLAAN <<
+530|Geen onderdeel / standaard
+531|Snelheidsmeter
+532|Links / rechts
+533|Omhoog / omlaag
+534|Menugrootte
+535|Originele positie
+536|Topsnelheid (m/s)
+537|Grip
+538|Remmen
+539|Massa (kg)
+540|Origineel rijgedrag
+541|Geen voorbeeld
+542|Oranje portaal geplaatst
+543|Blauw portaal geplaatst
+544|Richt op een muur of de grond
+545|Doel gemarkeerd: richt op iemand of auto
+546|Verzonden!
+547|Aangekomen
+548|Grond niet gevonden: terug naar start
+549|Laden...
+550|Geen afbeelding
+551|Geen effect: onderdeel uit lijst gehaald
+552|Complete kits
+553|Carrosserie
+554|Prestaties
+555|Wielen
+556|Interieur
+557|Lak
+558|Primaire kleur
+559|Secundaire kleur
+560|Parelmoerkleur
+561|Vierde kleur
+562|Vijfde kleur
+563|Fabriekslak
+564|Primaire premix
+565|Secundaire premix
+566|Parelmoer premix
+567|Vierde premix
+568|Vijfde premix
+569|Soort lak
+570|Bestickering, laag 2
+571|Sticker
+572|Stickerpakket
+573|Emblemen
+574|Embleemstickers
+575|Sierplaatjes
+576|Stijl kentekenplaat
+577|Tekst kentekenplaat
+578|Zonneband
+579|Voorruitstickers
+580|Zijruitstickers
+581|Achterruitstickers
+582|Spoilerstickers
+583|Koplampstickers
+584|Remklauwstickers
+585|Stuurstickers
+586|Voorruiten opzij
+587|Achterramen
+588|Voorruit
+589|Achterruit
+590|Fabrieksruiten
+591|Ruiten
+592|Koplamptint
+593|Achterlichten
+594|Daklichten
+595|Lichtbalk
+596|Sirenes
+597|Sirenegeluid
+598|Vuil
+599|Slijtage
+600|Bullbars
+601|Deuren
+602|Sierlijsten
+603|Stijl
+604|Antennes
+605|Aerodynamica
+606|Luchtinlaten
+607|Accessoires buiten
+608|Snorkel
+609|Laadbak
+610|Fabriekslaadbak
+611|Lading
+612|Trekhaak
+613|Stoepsensoren
+614|Vlag
+615|Motor
+616|Motortuning
+617|Remmen
+618|Remset
+619|Remschijven
+620|Versnellingsbak
+621|Aandrijving
+622|Vering
+623|Fabrieksvering
+624|Hoogte voor
+625|Hoogte achter
+626|Nitro / turbo
+627|Bepantsering
+628|Kogelvrije banden
+629|Bandengrip
+630|Gewicht
+631|Racevoorbereiding
+632|Voorbereidingsniveau
+633|Luchtfilter
+634|Nokkenassen
+635|Cilinderkop
+636|Zuigers
+637|Kleppen
+638|Ontsteking
+639|Inductie
+640|Inlaatspruitstuk
+641|Uitlaatspruitstuk
+642|Sportuitlaat
+643|Brandstofsysteem
+644|Koeling
+645|Chassis
+646|Besturing
+647|Uitlaatvlammen
+648|Fabrieksvelgen
+649|Velgverlichting
+650|Velgkleur
+651|Velgsticker
+652|Velglak
+653|Velglogo
+654|Naafdoppen
+655|Velgmaat
+656|Velgmaat voor
+657|Velgmaat achter
+658|Offset
+659|Offset voor
+660|Offset achter
+661|Wielmaat
+662|Wielmaat voor
+663|Wielmaat achter
+664|Wielbreedte
+665|Breedte voor
+666|Breedte achter
+667|Spoorverbreders
+668|Spoorverbreders voor
+669|Spoorverbreders achter
+670|Spoorbreedte
+671|Spoor voor
+672|Spoor achter
+673|Wielvlucht
+674|Wielvlucht voor
+675|Wielvlucht achter
+676|Banden
+677|Achterbanden
+678|Bandenwangen
+679|Bandenletters
+680|Bandenprofiel
+681|Remklauwen
+682|Hoek remklauw voor
+683|Hoek remklauw achter
+684|Indeling
+685|Interieurkleur
+686|Interieuraccessoires
+687|Sirenes binnen
+688|Stoelen
+689|Stuur
+690|Luidsprekers
+691|Motorruimte
+692|Kleur motorruimte
+693|niets
+694|opblazen
+695|normaal
+696|laag
+697|maan
+698|heel laag
+699|Raketterugslag
+700|Van plaats wisselen
+701|Doel naar mij halen
+702|Auto omgooien
+703|Gedwongen keren
+704|Doel boosten
+705|Bandenknaller
+706|Motorkiller (EMP)
+707|Ruitenbreker
+708|Deurentrekker
+709|Autodiefstal
+710|Genezende kogels
+711|Bliksem
+712|Vuurwerk
+713|Autoregen
+714|Autokopieerder
+715|Vuurmuur
+716|Portaal (markeer, stuur dan)
+717|Pistolen
+718|Revolvers
+719|Machinepistolen
+720|Jachtgeweren
+721|Aanvalsgeweren
+722|Tactische geweren
+723|Sluipschuttersgeweren
+724|Mitrailleurs
+725|Lanceerders
+726|Werpwapens
+727|Speciaal
+728|Slagwapens
+729|Gereedschap
+730|Niets om ongedaan te maken
+731|Zet eerst een markering op de kaart
+732|Bestickering en stickers gewist
+733|Wapens ontvangen
+734|Toegepast
+735|Originele wapeninstellingen
+736|Effecten uit
+737|Naam
+738|Voorbeeld behouden
+739|Onderdeel gemonteerd
+740|Typ JA
+741|Wapen geweigerd (of je hebt het al)
+742|Pak eerst het wapen
+743|Richt eerst op iemand (rechtsklik)
+744|Gekopieerd
+745|Genezen
+746|Parachute gegeven
+747|Schoon
+748|Geen terugslag of spreiding (alle)
+749|Snelvuur (richt + schiet)
+750|Geen gekopieerde positie
+751|Positie opgeslagen
+752|Lege positie
+753|Geen object
+754|Zet de vrije camera aan
+755|Niet mogelijk in deze versie
+756|Kaart wordt onthuld...
+757|Teleporteren...
+758|Radio
+759|Supercars
+760|Sportwagens
+761|Muscle cars
+762|Coupés en sedans
+763|SUV's en pick-ups
+764|Busjes en bedrijfswagens
+765|Motoren
+766|Fietsen
+767|Sport
+768|fps
+769|Grootte snelheidsmeter
+770|Dekking
+771|Profielen
+772|Profiel maken
+773|Profielnaam
+774|Nieuwe naam
+775|Dit profiel laden
+776|Huidige opties opslaan
+777|Hernoemen
+778|Dit profiel verwijderen
+779|Profiel opgeslagen
+780|Profiel geladen
+781|Profiel hernoemd
+782|Profiel verwijderd
+783|Lege naam
+784|Deze naam bestaat al
+785|Zandbak
+786|Tornado
+787|Zwart gat
+788|Meteorenregen
+789|Aardbeving
+790|Zombies (voetgangers vallen aan)
+791|Telekinese (T: pakken, Y: gooien)
+792|Supervuist
+793|Chaosmodus
+794|Alles stoppen
+795|Zandbak gestopt
+796|Niets voor je om te pakken
+797|Personagestatistieken
+798|Loopsnelheid
+799|Zwemsnelheid
+800|Maximale gezondheid personage (0 = spel)
+801|Schadeweerstand
+802|Slagkracht
+803|Uithouding altijd vol
+804|Focus altijd vol
+805|Originele statistieken

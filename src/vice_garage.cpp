@@ -121,13 +121,16 @@ void ask(const std::string& q, std::function<void(std::string)> done) { prompt =
 #include "world.inc"
 #include "tools.inc"
 #include "extra.inc"
+bool padGrab = false, padFling = false;  // manette : LB + X, LB + Y
+bool gameInFront();
+#include "sandbox.inc"
 
 // ---- Le jeu ne reagit pas tant que le menu est ouvert ----
 void block() {
     for (int k : {VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, VK_RETURN, VK_BACK, VK_NUMPAD0, VK_NUMPAD2, VK_NUMPAD4, VK_NUMPAD5, VK_NUMPAD6, VK_NUMPAD8}) blockGameKey(k);
     menuUntil = GetTickCount64() + 3000;
     if (typing) blockGameInput(VH_BLOCK_KEYBOARD);  // seulement pendant une saisie
-    holdGamePad(self, "Obsidian", 0x000F);  // croix directionnelle seule (telephone)
+    holdGamePad(self, "Obsidian", 0x700F);  // croix (telephone) et A, B, X : la manette pilote le menu
 }
 void freeze(bool on) {
     if (on == frozenOn) return;
@@ -872,6 +875,7 @@ std::vector<Row> rows() {
     if (side == 34) carRows(Menu{r});
     if (side == 60) favouriteRows(r);
     if (side == 61) settingRows(r);
+    if (side == 62) sandboxRows(Menu{r});
     if (side == 14)
         for (int i = 0; i < MODCOUNT; ++i)
             act(std::string(MODS[i]) + (fxMod == i + 1 ? " : ACTIF" : ""), [i] { fxMod = fxMod == i + 1 ? 0 : i + 1; marked = false; });

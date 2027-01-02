@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+
+- Gamepad support: LB + D-pad down opens the menu; D-pad, A, B and X to use it
+- New Sandbox tab: tornado, black hole, meteor shower, car rain, earthquake, zombies, telekinesis, super punch, chaos mode
+- Player: character stats (walking and swimming speed, maximum health, damage resistance, punch strength, stamina, focus)
+- Ten new languages: Spanish, German, Italian, Portuguese, Dutch, Polish, Turkish, Chinese, Japanese and Korean
+
+This version has not been tested in game yet, and the ten new translations have not been checked by native speakers. Please report problems in the issues.
+
 ## 1.2.0
 
 - Command box (F6), favourites (F7) and your own hotkeys (F8)

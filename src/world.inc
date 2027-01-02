@@ -279,7 +279,7 @@ void playerRows(Menu m) {
     if (page == 0) {
         m.act(std::string("Never wanted : ") + (neverWanted ? "OUI" : "non"), [] { setNeverWanted(!neverWanted); });
         m.sub("Sante", 1); m.sub("Deplacement", 2); m.sub("Apparence", 3); m.sub("Police et passants", 4);
-        m.sub("Animations", 5); m.sub("Gardes du corps", 12); m.sub("Joueur, suite", 20);
+        m.sub("Animations", 5); m.sub("Gardes du corps", 12); m.sub("Joueur, suite", 20); m.sub("Statistiques du personnage", 21);
     } else if (page == 1) {
         m.flip("Invincible", &pGod, [](bool on) { if (!on) { Ped me = PLAYER::PLAYER_PED_ID(); ENTITY::SET_ENTITY_INVINCIBLE(me, FALSE); ENTITY::SET_ENTITY_CAN_BE_DAMAGED(me, TRUE); } });
         m.flip("Demi-invincible (soin continu)", &pDemi);

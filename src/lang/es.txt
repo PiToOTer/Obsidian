@@ -1,0 +1,806 @@
+0|Jugador, más
+1|Cinturón (no caerse)
+2|Reaparecer donde morí
+3|Atravesar paredes (volando)
+4|Estela de luz
+5|Guardar mi ropa
+6|Recuperar mi ropa
+7|Equipo completo de guardias (7)
+8|Teletransportar guardias lejanos
+9|Morir
+10|Ayuda al apuntar
+11|Puntería: alcance
+12|Puntería: suavizado
+13|Puntería: zona de pantalla
+14|Puntería: ignorar tras muros
+15|Puntería: también vehículos
+16|Daño de armas
+17|Conducción avanzada
+18|Piloto automático
+19|Señales, ventanillas y asientos
+20|Superfreno de mano (Espacio)
+21|Conducir sobre el agua
+22|Planear en el aire
+23|Modo derrape (Mayús)
+24|Atravesar otros vehículos
+25|Embestir más fuerte
+26|Limitador de velocidad (0 = no)
+27|Potencia extra del motor
+28|Gravedad del vehículo
+29|Coche invisible
+30|Dejar el motor encendido al salir
+31|Frenar en seco
+32|Lanzar hacia arriba
+33|Conducir al marcador
+34|Conducir por ahí
+35|Detener el piloto automático
+36|Velocidad del piloto
+37|Estilo de conducción
+38|Recuperar control con una tecla
+39|Intermitente izquierdo
+40|Intermitente derecho
+41|Intermitentes automáticos
+42|Luces de freno al parar
+43|Silenciar sirena
+44|Bajar las ventanillas
+45|Subir las ventanillas
+46|Cambiar de asiento
+47|Subir al vehículo más cercano
+48|Borrar mi coche
+49|Destruir mi coche
+50|Ambiente y viento
+51|Castigos y limpieza
+52|Viento (-1 = juego)
+53|Dirección del viento
+54|Luz a mi alrededor
+55|Luz: alcance
+56|Luz: intensidad
+57|Color del tráfico
+58|Si alguien se acerca
+59|Distancia
+60|Todos huyen
+61|Borrar objetos cercanos
+62|Borrar cadáveres
+63|Marcador en mi coche
+64|Marcador en mi última muerte
+65|Quitar el marcador
+66|Marcador puesto
+67|Guardar marcador como posición 1
+68|En lo alto del cielo
+69|Información en pantalla
+70|Radio, foto y Snake
+71|Hacer una captura
+72|Radio: siguiente canción
+73|Jugar a Snake
+74|Info: altitud
+75|Info: rumbo
+76|Info: salud
+77|Info: vehículos cercanos
+78|Info: objetos cercanos
+79|Info: hora real
+80|Info: distancia al marcador
+81|De camino al marcador
+82|Conduciendo por ahí
+83|Piloto automático detenido
+84|El piloto ya está detenido
+85|No hay asiento libre
+86|No hay vehículos cerca
+87|Cadáveres borrados
+88|Objetos borrados
+89|Desactiva antes Invencible
+90|Gravedad no disponible en esta versión
+91|Se necesita un ViceHook más nuevo
+92|Captura guardada en Obsidian_photos
+93|Fallo en la captura
+94|¡Fin! Intro: otra   Atrás: salir
+95|Flechas: girar   Atrás: salir
+96|Récord
+97|Objetos
+98|Altitud
+99|prudente
+100|con prisa
+101|sin reglas
+102|empujar
+103|rojo
+104|amarillo
+105|verde
+106|azul
+107|rosa
+108|blanco
+109|negro
+110|arcoíris
+111|Ropa guardada hasta salir
+112|Ropa recuperada
+113|No hay ropa guardada
+114|No disponible en esta versión
+115|Favoritos
+116|Ajustes
+117|Opciones del vehículo
+118|Coche invencible
+119|Neumáticos antibalas
+120|Siempre limpio
+121|Turbo (tecla X)
+122|Potencia del turbo
+123|Salto del coche (tecla C)
+124|Coche volador
+125|Poner sobre las ruedas
+126|Coche teledirigido
+127|Traérmelo
+128|Coche entregado
+129|Subir
+130|Bloquear
+131|Desbloquear
+132|Coche bloqueado
+133|Coche desbloqueado
+134|Abrir las puertas
+135|Cerrar las puertas
+136|Arrancar el motor
+137|Apagar el motor
+138|Reparar a distancia
+139|Hacerlo explotar
+140|Conduce antes un coche
+141|Reparar
+142|Lanzar adelante
+143|Reventar los neumáticos
+144|Curar
+145|Reclutar como guardia
+146|Traer hacia mí
+147|Peatón
+148|Objeto
+149|Re Pág / Av Pág: elegir   Fin: actuar
+150|Interacción (apunta para actuar)
+151|Editor de mundo
+152|Balizas 3D
+153|ESP avanzado
+154|Colocar un objeto
+155|Objeto elegido
+156|Paso de movimiento
+157|Paso de giro
+158|Mover: este / oeste
+159|Mover: norte / sur
+160|Mover: arriba / abajo
+161|Inclinar: delante / atrás
+162|Inclinar: izquierda / derecha
+163|Girar
+164|Objeto fijo
+165|Duplicar
+166|Traer delante de mí
+167|Borrar este objeto
+168|Guardar la escena
+169|Cargar la escena
+170|Vaciar la escena
+171|Escena vaciada
+172|Escena guardada
+173|Escena cargada
+174|Cargando la escena...
+175|No hay escena guardada
+176|No hay objetos que guardar
+177|Escena llena (150 objetos)
+178|Objeto colocado
+179|Balizas en mis posiciones
+180|Baliza en el marcador
+181|Baliza en mi coche
+182|Baliza en mi última muerte
+183|Marcador
+184|Mi coche
+185|Última muerte
+186|Esqueletos de peatones
+187|Cajas en los vehículos
+188|Tema
+189|Morado
+190|Esmeralda
+191|Cian
+192|Ámbar
+193|Rosa
+194|Azul
+195|Plata
+196|Mostrar opciones activas
+197|Recordar mis opciones
+198|Opciones restauradas
+199|Posición y tamaño
+200|Añadido a favoritos
+201|Quitado de favoritos
+202|Favorito
+203|Sin favoritos: pulsa F7 en una línea
+204|Esta línea no puede ser favorita
+205|Aquí no se puede poner atajo
+206|Atajo quitado
+207|Tecla ya usada por el menú
+208|Tecla asignada
+209|Cancelado
+210|No disponible ahora
+211|Usa izquierda / derecha
+212|Comando no encontrado
+213|Escribe un comando, coche, arma o lugar
+214|Ir
+215|Intro: activar o desactivar
+216|Izquierda / derecha: cambiar
+217|Intro: abrir
+218|Intro: ejecutar
+219|F7 favorito
+220|F8 atajo
+221|comandos
+222|Pulsa una tecla (Esc: cancelar)
+223|Apunta a alguien, coche u objeto: Re/Av Pág elige, Fin actúa
+224|Colocar, mover y guardar objetos
+225|Dirige con la cámara: WASD, Espacio, Ctrl, Mayús
+226|Actúa sobre tu último coche, aunque esté lejos
+227|Las opciones vuelven 15 s tras cargar
+228|Lista de lo activo, arriba a la derecha
+229|Vehículo
+230|Arma
+231|Jugador
+232|Mundo
+233|Juego
+234|Velocímetro
+235|Posición HUD
+236|Idioma
+237|SÍ
+238|no
+239|ACTIVO
+240|ON
+241|off
+242|ninguno
+243|(vacío)
+244|posición
+245|izq. / der.: página
+246|Intro: guardar   Atrás: cancelar
+247|Dinero añadido
+248|El juego lo rechazó (ver ViceHook.log)
+249|Arma desconocida
+250|Pistola de portales: azul y luego naranja
+251|Pistola de portales retirada
+252|Pistola de portales
+253|Sube a un coche
+254|Nunca buscado
+255|El juego rechazó el dinero (ver ViceHook.log)
+256|+ 5000 $ en efectivo
+257|Portapapeles ocupado
+258|No se puede escribir el archivo
+259|Atacar
+260|No encontrado
+261|Arma recibida
+262|Otro color
+263|Sin piezas (ver ViceHook.log)
+264|Taller listo
+265|Leyendo piezas...
+266|No se puede crear la bolsa (ver ViceHook.log)
+267|Cargador sin fondo
+268|Balas teledirigidas
+269|Disparo automático al objetivo
+270|Supergolpes cuerpo a cuerpo
+271|Vaciar munición
+272|Munición máxima
+273|Sube a un coche para guardarlo
+274|Coche
+275|Guardado en Mis coches
+276|Vinilo
+277|No se puede crear (ver ViceHook.log)
+278|Saca un arma
+279|Saca antes tus armas
+280|Armas guardadas
+281|Armas restauradas
+282|Munición rellenada
+283|Munición vaciada
+284|Teletransporte
+285|Hora y clima
+286|Tráfico y limpieza
+287|Peatones
+288|ESP (resaltado)
+289|Crear objetos
+290|Crear personajes
+291|Hora
+292|Congelar la hora
+293|Hora real del PC
+294|Reloj rápido
+295|Clima
+296|Clima original
+297|Clima del juego
+298|Lluvia
+299|Un rayo
+300|Rayos continuos
+301|Gravedad
+302|Nivel del agua
+303|Fuerza de las olas (-1 = juego)
+304|Apagar luces lejanas
+305|Sin tráfico
+306|Sin peatones
+307|Sin trenes
+308|Limpiar la zona
+309|Zona limpia
+310|Borrar vehículos cercanos
+311|Borrar peatones cercanos
+312|Borrar mis objetos creados
+313|Borrar mis personajes creados
+314|Congelar
+315|Descongelar
+316|Manos arriba
+317|Que peleen entre ellos
+318|Que vengan hacia mí
+319|Lanzar por los aires
+320|Prender fuego
+321|Explotar
+322|Borrar
+323|Si me atacan
+324|Cajas en los peatones
+325|Líneas a los peatones
+326|Distancia a los peatones
+327|Alcance
+328|A mi marcador
+329|Ir al marcador automáticamente
+330|Deshacer el último teletransporte
+331|Lugares del mapa
+332|Misiones
+333|Mis posiciones
+334|Copiar mi posición
+335|Posición copiada
+336|Pegar: ir a la posición copiada
+337|Guardar aquí
+338|Ir a la posición
+339|Borrar el último objeto
+340|Borrar todos mis objetos
+341|Borrar mis personajes
+342|El juego rechazó la cámara
+343|Cámara libre: WASD, Espacio, Ctrl, Mayús
+344|No hay equipo guardado
+345|Vista previa: Guardar o Atrás
+346|Vinilo / envoltura
+347|Pegatinas
+348|Capó
+349|Maletero
+350|Parachoques delantero
+351|Parachoques trasero
+352|Faldones laterales
+353|Alerón
+354|Aletas
+355|Techo
+356|Escape
+357|Llantas
+358|Faros
+359|Nadie a quien reclutar
+360|Equipo completo (7)
+361|Guardias
+362|Guardias despedidos
+363|Personaje rechazado (ver ViceHook.log)
+364|Objeto rechazado (ver ViceHook.log)
+365|Objeto creado
+366|Personaje creado
+367|peatón(es)
+368|Borrados
+369|Explotados
+370|En llamas
+371|Enviados
+372|En camino
+373|Descongelados
+374|Congelados
+375|Animación no encontrada
+376|Peatones cercanos
+377|Mapa revelado
+378|Pelea
+379|Vehículos borrados
+380|Nadie cerca
+381|Pistola
+382|Salud
+383|Movimiento
+384|Apariencia
+385|Policía y peatones
+386|Animaciones
+387|Guardaespaldas
+388|Invencible
+389|Semiinvencible (curación continua)
+390|Curarme
+391|Salud máxima (0 = juego)
+392|Regeneración
+393|Respirar bajo el agua
+394|Volver donde morí
+395|No hay muerte registrada
+396|Volar (WASD, Espacio, Ctrl)
+397|Velocidad de vuelo
+398|Supervuelo (muy rápido)
+399|Supersalto
+400|Fuerza del salto
+401|Aterrizaje suave
+402|Correr rápido
+403|Supercarrera (al esprintar)
+404|Velocidad de supercarrera
+405|Nado rápido
+406|Resistencia infinita
+407|No caer nunca (ragdoll)
+408|Modo borracho
+409|Obtener un paracaídas
+410|Avanzar 5 m (atravesando muros)
+411|Subir 100 m
+412|Invisible
+413|Sin sangre
+414|Siempre mojado
+415|Secarme y limpiarme
+416|Nivel de búsqueda
+417|Bloquear este nivel
+418|La policía me ignora
+419|Todos me ignoran
+420|Detener la animación
+421|Animaciones en bucle
+422|Escenas (sentarse, tumbarse...)
+423|Bailes
+424|Todas las animaciones
+425|Crear un guardia
+426|Reclutar al peatón más cercano
+427|Arma de nuevos guardias
+428|Seguirme
+429|Quedaos aquí
+430|Atacad a mi objetivo
+431|Guardias invencibles
+432|Traerlos hacia mí
+433|Despedir a mis guardias
+434|Crear
+435|Personalización
+436|Reparar y lavar
+437|Coche reparado y lavado
+438|Manejo
+439|Mis coches
+440|Coger un arma
+441|Armería
+442|Diversión
+443|Mods de armas
+444|Opciones de disparo
+445|Guardar mis armas actuales
+446|Restaurar mis armas guardadas
+447|Munición máxima (todas las actuales)
+448|Coger todo (armas de fuego)
+449|Dispersión
+450|Retroceso máximo
+451|Duración del retroceso
+452|Recuperación
+453|Rellenar munición
+454|Solo cargador (sin reserva)
+455|no disponible
+456|Precisión perfecta, sin retroceso
+457|Ajustes originales
+458|Cámara
+459|Pantalla y filtros
+460|Varios
+461|Cámara libre
+462|Velocidad de cámara libre
+463|Teletransportarme a la cámara
+464|Forzar primera persona
+465|Sin temblor de cámara
+466|Sin cámara de reposo
+467|Sin cámara cinematográfica
+468|Visión nocturna
+469|Visión térmica
+470|Filtros de imagen
+471|Quitar el filtro
+472|Mostrar la hora
+473|Mostrar velocidad
+474|Mostrar fotogramas/s
+475|Mostrar mi posición
+476|Mostrar número de peatones
+477|Velocidad del juego
+478|Cámara lenta al apuntar
+479|Sin acrobacias a cámara lenta
+480|Revelar todo el mapa
+481|Añadir
+482|Balas explosivas
+483|Balas incendiarias
+484|Cañón de coches
+485|Muerte de un disparo
+486|Munición infinita
+487|Explosión gigante
+488|Mira láser
+489|Lanzadinero (5000 $ por bolsa)
+490|Ataque aéreo
+491|Disparo explosivo disperso
+492|Pistola de gravedad (apuntar / disparar)
+493|Desactivar todo
+494|Tipo de explosión
+495|superdeportivos
+496|deportivos
+497|muscle cars
+498|berlinas
+499|todoterrenos
+500|utilitarios
+501|servicios
+502|motos
+503|bicicletas
+504|Emergencias, servicios, militar
+505|Cañón
+506|Velocidad del cañón
+507|normal
+508|borrar
+509|empujar
+510|congelar
+511|teletransportar
+512|lanzar por los aires
+513|prender fuego
+514|reparar
+515|atraer
+516|gravedad cero
+517|repintar
+518|invisible
+519|crear vehículo
+520|Arma especial
+521|Buscar por nombre
+522|Matrícula
+523|Aleatorio: probar
+524|Guardar esta vista
+525|Cancelar esta vista
+526|Color personalizado (RGB), pintura 1
+527|Quitar vinilos y pegatinas
+528|Deshacer todos los cambios
+529|>> GUARDAR MI COCHE <<
+530|Sin pieza / de serie
+531|Velocímetro
+532|Izquierda / derecha
+533|Arriba / abajo
+534|Tamaño del menú
+535|Posición original
+536|Velocidad máxima (m/s)
+537|Agarre
+538|Frenada
+539|Masa (kg)
+540|Restaurar manejo original
+541|Sin vista previa
+542|Portal naranja colocado
+543|Portal azul colocado
+544|Apunta a una pared o al suelo
+545|Destino marcado: apunta a alguien o un coche
+546|¡Enviado!
+547|Llegado
+548|Suelo no encontrado: vuelta al inicio
+549|Cargando...
+550|Sin imagen
+551|Sin efecto en este coche: pieza retirada
+552|Kits completos
+553|Carrocería
+554|Rendimiento
+555|Ruedas
+556|Interior
+557|Pintura
+558|Color principal
+559|Color secundario
+560|Color nacarado
+561|Cuarto color
+562|Quinto color
+563|Pintura de fábrica
+564|Premezcla principal
+565|Premezcla secundaria
+566|Premezcla nacarada
+567|Cuarta premezcla
+568|Quinta premezcla
+569|Tipo de pintura
+570|Vinilo, capa 2
+571|Pegatina
+572|Pack de pegatinas
+573|Insignias
+574|Pegatinas de insignias
+575|Placas decorativas
+576|Estilo de matrícula
+577|Texto de matrícula
+578|Banda parasol
+579|Pegatinas del parabrisas
+580|Pegatinas lunas laterales
+581|Pegatinas luneta trasera
+582|Pegatinas del alerón
+583|Pegatinas de faros
+584|Pegatinas de pinzas
+585|Pegatinas del volante
+586|Ventanillas delanteras
+587|Ventanillas traseras
+588|Parabrisas
+589|Luneta trasera
+590|Lunas de fábrica
+591|Lunas
+592|Tinte de faros
+593|Luces traseras
+594|Luces de techo
+595|Barra de luces
+596|Sirenas
+597|Sonido de sirena
+598|Suciedad
+599|Desgaste
+600|Defensas delanteras
+601|Puertas
+602|Molduras
+603|Estilo
+604|Antenas
+605|Aerodinámica
+606|Tomas de aire
+607|Accesorios exteriores
+608|Snorkel
+609|Caja trasera
+610|Caja de fábrica
+611|Carga
+612|Remolque
+613|Antenas de bordillo
+614|Bandera
+615|Motor
+616|Preparación del motor
+617|Frenos
+618|Juego de frenos
+619|Discos de freno
+620|Caja de cambios
+621|Transmisión
+622|Suspensión
+623|Suspensión de fábrica
+624|Altura delantera
+625|Altura trasera
+626|Nitro / turbo
+627|Blindaje
+628|Neumáticos antibalas
+629|Agarre de neumáticos
+630|Peso
+631|Preparación de carreras
+632|Nivel de preparación
+633|Filtro de aire
+634|Árboles de levas
+635|Culata
+636|Pistones
+637|Válvulas
+638|Encendido
+639|Admisión
+640|Colector de admisión
+641|Colector de escape
+642|Escape deportivo
+643|Sistema de combustible
+644|Refrigeración
+645|Chasis
+646|Dirección
+647|Llamas del escape
+648|Llantas de fábrica
+649|Luces de llanta
+650|Color de llanta
+651|Vinilo de llanta
+652|Pintura de llanta
+653|Logo de llanta
+654|Tapacubos
+655|Tamaño de llanta
+656|Llanta delantera
+657|Llanta trasera
+658|Desplazamiento
+659|Desplazamiento delantero
+660|Desplazamiento trasero
+661|Tamaño de rueda
+662|Rueda delantera
+663|Rueda trasera
+664|Ancho de rueda
+665|Ancho delantero
+666|Ancho trasero
+667|Separadores
+668|Separadores delanteros
+669|Separadores traseros
+670|Ancho de vía
+671|Vía delantera
+672|Vía trasera
+673|Caída
+674|Caída delantera
+675|Caída trasera
+676|Neumáticos
+677|Neumáticos traseros
+678|Flancos de neumático
+679|Letras del neumático
+680|Dibujo del neumático
+681|Pinzas de freno
+682|Ángulo pinza delantera
+683|Ángulo pinza trasera
+684|Disposición
+685|Color interior
+686|Accesorios interiores
+687|Sirenas interiores
+688|Asientos
+689|Volante
+690|Altavoces
+691|Vano motor
+692|Color del vano motor
+693|nada
+694|explotar
+695|normal
+696|baja
+697|lunar
+698|muy baja
+699|Retroceso cohete
+700|Intercambiar sitios
+701|Traerme el objetivo
+702|Voltear el coche
+703|Media vuelta forzada
+704|Impulsar el objetivo
+705|Revientaneumáticos
+706|Apagamotores (PEM)
+707|Rompelunas
+708|Arrancapuertas
+709|Robo de coche
+710|Balas curativas
+711|Rayo
+712|Fuegos artificiales
+713|Lluvia de coches
+714|Copiacoches
+715|Muro de fuego
+716|Portal (marcar y enviar)
+717|Pistolas
+718|Revólveres
+719|Subfusiles
+720|Escopetas
+721|Fusiles de asalto
+722|Fusiles tácticos
+723|Fusiles de francotirador
+724|Ametralladoras
+725|Lanzadores
+726|Arrojadizas
+727|Especiales
+728|Cuerpo a cuerpo
+729|Herramientas
+730|Nada que deshacer
+731|Pon antes un marcador en el mapa
+732|Vinilos y pegatinas quitados
+733|Armas recibidas
+734|Aplicado
+735|Ajustes originales del arma
+736|Efectos desactivados
+737|Nombre
+738|Vista guardada
+739|Pieza montada
+740|Escribe SÍ
+741|El juego rechazó el arma (o ya la tienes)
+742|Saca antes el arma
+743|Apunta antes a alguien (clic derecho)
+744|Copiado
+745|Curado
+746|Paracaídas entregado
+747|Limpio
+748|Sin retroceso ni dispersión (todas)
+749|Tiro rápido (apuntar + disparar)
+750|No hay posición copiada
+751|Posición guardada
+752|Posición vacía
+753|Ningún objeto
+754|Activa la cámara libre
+755|No es posible en esta versión
+756|Revelando el mapa...
+757|Teletransportando...
+758|Radio
+759|Superdeportivos
+760|Deportivos
+761|Muscle cars
+762|Cupés y berlinas
+763|SUV y pickups
+764|Furgonetas y utilitarios
+765|Motos
+766|Bicicletas
+767|Deportes
+768|fps
+769|Tamaño del velocímetro
+770|Opacidad
+771|Perfiles
+772|Crear un perfil
+773|Nombre del perfil
+774|Nuevo nombre
+775|Cargar este perfil
+776|Guardar las opciones actuales
+777|Renombrar
+778|Borrar este perfil
+779|Perfil guardado
+780|Perfil cargado
+781|Perfil renombrado
+782|Perfil borrado
+783|Nombre vacío
+784|Ese nombre ya existe
+785|Caja de arena
+786|Tornado
+787|Agujero negro
+788|Lluvia de meteoritos
+789|Terremoto
+790|Zombis (los peatones te atacan)
+791|Telequinesis (T: agarrar, Y: lanzar)
+792|Superpuñetazo
+793|Modo caos
+794|Detener todo
+795|Caja de arena detenida
+796|Nada que agarrar delante de ti
+797|Estadísticas del personaje
+798|Velocidad a pie
+799|Velocidad de nado
+800|Salud máxima del personaje (0 = juego)
+801|Resistencia al daño
+802|Fuerza de los golpes
+803|Resistencia siempre llena
+804|Concentración siempre llena
+805|Estadísticas originales
